@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="fr" data-theme="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Investisseur | Croud-Invest</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="liquid-bg"><div class="blob blob-2"></div></div>
+
+    <header class="glass-header">
+        <div class="logo">ESPACE VIP</div>
+        <div style="display:flex; align-items:center; gap:15px;">
+            <span style="font-size:0.9rem;">Solde: <b style="color:var(--primary);">2.500.000 FCFA</b></span>
+            <div style="width:35px; height:35px; background:white; border-radius:50%;"></div>
+            <button onclick="toggleTheme()" class="glass-panel" style="padding:5px 10px; border-radius:50%; cursor:pointer;">◑</button>
+        </div>
+    </header>
+
+    <main class="container">
+        <h2 style="margin-bottom:30px;">Opportunités Validées</h2>
+        
+        <div style="display:flex; flex-direction:column; gap:30px;">
+            
+            <div class="glass-panel" style="display:grid; grid-template-columns: 1fr 2fr; gap:20px; align-items:center;">
+                <img src="https://images.unsplash.com/photo-1586771107445-d3ca888129ff?auto=format&fit=crop&w=800&q=80" style="width:100%; height:200px; object-fit:cover; border-radius:15px;">
+                <div>
+                    <h3 style="font-size:1.5rem; margin-bottom:10px;">Agri-Tech Douala</h3>
+                    <p style="opacity:0.8; margin-bottom:15px;">Utilisation de drones pour cartographier les plantations de bananes et optimiser l'irrigation. ROI estimé : 15% sur 2 ans.</p>
+                    <div class="progress-container"><div class="progress-bar" data-width="75"></div></div>
+                    <div class="flex-between mb-20">
+                        <span>750.000 / 1.000.000 FCFA</span>
+                        <span style="color:var(--primary);">75% Financé</span>
+                    </div>
+                    <a href="payment.html" class="btn-main">Contribuer maintenant</a>
+                </div>
+            </div>
+
+            <div class="glass-panel" style="display:grid; grid-template-columns: 1fr 2fr; gap:20px; align-items:center;">
+                <img src="https://images.unsplash.com/photo-1509391366360-2e959784a276?auto=format&fit=crop&w=800&q=80" style="width:100%; height:200px; object-fit:cover; border-radius:15px;">
+                <div>
+                    <h3 style="font-size:1.5rem; margin-bottom:10px;">Solar Adamaoua</h3>
+                    <p style="opacity:0.8; margin-bottom:15px;">Construction d'une mini-centrale pour alimenter 3 villages. Projet soutenu par la mairie locale.</p>
+                    <div class="progress-container"><div class="progress-bar" data-width="90"></div></div>
+                    <div class="flex-between mb-20">
+                        <span>9M / 10M FCFA</span>
+                        <span style="color:var(--accent);">90% Financé</span>
+                    </div>
+                    <a href="payment.html" class="btn-main">Contribuer maintenant</a>
+                </div>
+            </div>
+
+        </div>
+    </main>
+    <script src="main.js"></script>
+</body>
+</html>

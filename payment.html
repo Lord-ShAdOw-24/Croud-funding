@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="fr" data-theme="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Contribuer | Croud-Invest</title>
+    <link rel="stylesheet" href="style.css">
+    <style>
+        .method-card {
+            border: 1px solid var(--glass-border); padding: 15px; border-radius: 15px;
+            cursor: pointer; text-align: center; transition: 0.3s;
+        }
+        .method-card:hover, .method-card.selected {
+            background: rgba(0, 242, 255, 0.1); border-color: var(--primary);
+        }
+    </style>
+</head>
+<body>
+    <div class="liquid-bg"><div class="blob blob-1"></div></div>
+
+    <header class="glass-header">
+        <div class="logo">PAIEMENT SÉCURISÉ</div>
+        <a href="investor.html" style="color:var(--text);">Annuler</a>
+    </header>
+
+    <main class="container" style="display:flex; justify-content:center;">
+        <div class="glass-panel" style="width:100%; max-width:600px;">
+            <h2 class="mb-20">Confirmer l'investissement</h2>
+            
+            <label>Montant à investir (FCFA)</label>
+            <input type="number" value="50000" style="font-size:1.2rem; font-weight:bold; color:var(--primary);">
+
+            <label class="mt-20">Moyen de paiement</label>
+            <div class="grid" style="grid-template-columns: repeat(3, 1fr); gap:10px; margin-bottom:20px;">
+                <div class="method-card selected" onclick="selectMethod(this)">Orange Money</div>
+                <div class="method-card" onclick="selectMethod(this)">MTN MoMo</div>
+                <div class="method-card" onclick="selectMethod(this)">Binance Pay</div>
+            </div>
+
+            <div id="payment-fields">
+                <label>Numéro de téléphone</label>
+                <input type="tel" placeholder="69X XX XX XX">
+            </div>
+
+            <button class="btn-main" style="width:100%; margin-top:20px;" onclick="processPayment()">Payer Maintenant</button>
+            
+            <p style="font-size:0.8rem; text-align:center; margin-top:15px; opacity:0.6;">
+                🔒 Transaction chiffrée SSL 256-bit.
+            </p>
+        </div>
+    </main>
+
+    <script src="main.js"></script>
+    <script>
+        function selectMethod(el) {
+            document.querySelectorAll('.method-card').forEach(c => c.classList.remove('selected'));
+            el.classList.add('selected');
+        }
+
+        function processPayment() {
+            const btn = document.querySelector('.btn-main');
+            window.simulateLoading(btn, () => {
+                alert("Paiement initié ! Vérifiez votre téléphone pour valider.");
+                window.location.href = "investor.html";
+            });
+        }
+    </script>
+</body>
+</html>

@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="fr" data-theme="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Croud-Invest | Cameroun</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="liquid-bg">
+        <div class="blob blob-1"></div>
+        <div class="blob blob-2"></div>
+        <div class="blob blob-3"></div>
+    </div>
+
+    <header class="glass-header">
+        <div class="logo">CROUD-INVEST</div>
+        <nav class="nav-links">
+            <a href="index.html" data-i18n="home">Accueil</a>
+            <a href="auth.html" class="btn-main" style="padding: 8px 20px; font-size: 0.8rem;" data-i18n="login">Connexion</a>
+        </nav>
+        <div style="display:flex; gap:10px;">
+            <button onclick="toggleLang()" id="lang-btn" class="glass-panel" style="padding:5px 15px; border-radius:15px; cursor:pointer; background: transparent; color: var(--text);">FR</button>
+            <button onclick="toggleTheme()" class="glass-panel" style="padding:5px 10px; border-radius:50%; cursor:pointer; background: transparent; color: var(--text);">◑</button>
+        </div>
+    </header>
+
+    <main class="container" style="text-align: center; min-height: 85vh; display: flex; flex-direction: column; justify-content: center;">
+        <h1 style="font-size: 3.5rem; margin-bottom: 20px; line-height: 1.1;" data-i18n="hero_title">Investissez dans le Cameroun de Demain</h1>
+        <p style="font-size: 1.2rem; margin-bottom: 40px; opacity: 0.8;" data-i18n="hero_subtitle">Plateforme nouvelle génération.</p>
+        
+        <div style="display: flex; gap: 20px; justify-content: center; flex-wrap: wrap;">
+    <a href="auth.html" class="btn-main" data-i18n="cta_project">Lancer un Projet</a>
+    <a href="#projects" class="glass-panel" style="text-decoration: none; color: var(--text); border-radius: 50px; padding: 12px 30px;" data-i18n="cta_discover">Découvrir</a>
+</div>
+
+    </main>
+
+    <section id="projects" class="container">
+        <h2 style="margin-bottom: 40px; text-align: center;" data-i18n="popular_projects">Projets à la Une</h2>
+        <div class="grid">
+            <div class="glass-panel project-card">
+                <img src="https://images.unsplash.com/photo-1586771107445-d3ca888129ff?auto=format&fit=crop&w=800&q=80" class="card-img" alt="Agri-Tech">
+                <div>
+                    <h3>Agri-Tech Douala</h3>
+                    <p style="font-size: 0.9rem; opacity: 0.7; margin-top:5px;">Drones pour l'agriculture de précision.</p>
+                </div>
+                <div class="progress-container"><div class="progress-bar" data-width="75"></div></div>
+                <div class="flex-between" style="font-size:0.8rem;">
+                    <span data-i18n="raised">Collectés: 750K</span>
+                    <span style="color:var(--primary); font-weight:bold;">75%</span>
+                </div>
+            </div>
+
+            <div class="glass-panel project-card">
+                <img src="https://images.unsplash.com/photo-1545153996-9458ed062f96?auto=format&fit=crop&w=800&q=80" class="card-img" alt="Kribi VR">
+                <div>
+                    <h3>Kribi Beach VR</h3>
+                    <p style="font-size: 0.9rem; opacity: 0.7; margin-top:5px;">Tourisme virtuel immersif.</p>
+                </div>
+                <div class="progress-container"><div class="progress-bar" data-width="30"></div></div>
+                <div class="flex-between" style="font-size:0.8rem;">
+                    <span data-i18n="raised">Collectés: 300K</span>
+                    <span style="color:var(--secondary); font-weight:bold;">30%</span>
+                </div>
+            </div>
+
+             <div class="glass-panel project-card">
+                <img src="https://images.unsplash.com/photo-1509391366360-2e959784a276?auto=format&fit=crop&w=800&q=80" class="card-img" alt="Solar">
+                <div>
+                    <h3>Solar Adamaoua</h3>
+                    <p style="font-size: 0.9rem; opacity: 0.7; margin-top:5px;">Mini-centrale solaire villageoise.</p>
+                </div>
+                <div class="progress-container"><div class="progress-bar" data-width="90"></div></div>
+                <div class="flex-between" style="font-size:0.8rem;">
+                    <span data-i18n="raised">Collectés: 9M</span>
+                    <span style="color:var(--accent); font-weight:bold;">90%</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer style="text-align:center; padding: 40px; opacity: 0.6; font-size: 0.8rem;" data-i18n="footer">
+        &copy; 2026 Croud-Invest Cameroon. Designed with ❤️.
+    </footer>
+
+    <script src="main.js"></script>
+</body>
+</html>

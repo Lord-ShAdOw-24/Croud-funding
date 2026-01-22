@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="fr" data-theme="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Auth | Croud-Invest</title>
+    <link rel="stylesheet" href="style.css">
+    <style>
+        body { display: flex; align-items: center; justify-content: center; min-height: 100vh; padding: 20px; }
+        .auth-container { width: 100%; max-width: 450px; }
+        .hidden { display: none; }
+        .auth-tabs { display: flex; justify-content: center; gap: 15px; margin-bottom: 20px; }
+        .auth-tab { cursor: pointer; opacity: 0.5; padding-bottom: 5px; border-bottom: 2px solid transparent; transition: 0.3s; }
+        .auth-tab.active { opacity: 1; border-color: var(--primary); color: var(--primary); }
+    </style>
+</head>
+<body>
+
+<div class="liquid-bg">
+    <div class="blob blob-1"></div>
+    <div class="blob blob-2"></div>
+</div>
+
+<div class="glass-panel auth-container">
+    <div style="text-align:center; margin-bottom: 25px;">
+        <h2 class="logo">CROUD-INVEST</h2>
+        <div style="display: flex; justify-content: center; gap: 10px; margin-top: 10px;">
+            <button onclick="toggleLang()" id="lang-btn" style="background:none; border:none; color:var(--text); cursor:pointer;">FR</button>
+            <button onclick="toggleTheme()" style="background:none; border:none; color:var(--text); cursor:pointer;">◑</button>
+        </div>
+    </div>
+
+    <div class="auth-tabs">
+        <div class="auth-tab active" id="tab-project" onclick="switchAuthMode('project')">Porteur de Projet</div>
+        <div class="auth-tab" id="tab-investor" onclick="switchAuthMode('investor')">Investisseur VIP</div>
+    </div>
+
+    <form id="projectForm">
+        <div class="field">
+            <label id="lbl-email">Email</label>
+            <input type="email" placeholder="votre@email.com">
+        </div>
+        <div class="field">
+            <label id="lbl-pass">Mot de passe</label>
+            <input type="password" placeholder="...">
+        </div>
+        <button type="button" class="btn-main" id="btn-login-p" style="width:100%" onclick="handleLogin('project')">Se connecter</button>
+        <div style="text-align:center; margin-top:15px; font-size:0.9rem;" id="no-acc">
+            Pas de compte ? <a href="#" style="color:var(--primary);">S'inscrire</a>
+        </div>
+    </form>
+
+    <form id="investorForm" class="hidden">
+        <div class="field">
+            <label id="lbl-name">Nom d'Investisseur</label>
+            <input type="text" placeholder="Ex: Invest_237">
+        </div>
+        <div class="field">
+            <label id="lbl-key">Clé d'accès (VIP)</label>
+            <input type="password" placeholder="****">
+        </div>
+       <button type="button" class="btn-main" id="btn-login-i" style="width:100%" onclick="handleLogin('investor')">Accéder à l'Espace</button>
+    </form>
+</div>
+
+<script src="main.js"></script>
+<script>
+    const authTexts = {
+        fr: {
+            tab_project: "Porteur de Projet",
+            tab_investor: "Investisseur VIP",
+            label_email: "Adresse Email",
+            label_pass: "Mot de passe",
+            label_name: "Nom d'Investisseur",
+            label_key: "Clé d'accès (VIP)",
+            btn_login: "Se connecter",
+            btn_access: "Accéder à l'Espace",
+            no_account: 'Pas de compte ? <a href="#" style="color:var(--primary);">S\'inscrire</a>'
+        },
+        en: {
+            tab_project: "Project Creator",
+            tab_investor: "VIP Investor",
+            label_email: "Email Address",
+            label_pass: "Password",
+            label_name: "Investor Name",
+            label_key: "Access Key (VIP)",
+            btn_login: "Login",
+            btn_access: "Access Dashboard",
+            no_account: 'No account yet? <a href="#" style="color:var(--primary);">Sign up</a>'
+        }
+    };
+
+    function applyAuthLang() {
+        const lang = localStorage.getItem('lang') || 'fr';
+        document.getElementById('tab-project').innerText = authTexts[lang].tab_project;
+        document.getElementById('tab-investor').innerText = authTexts[lang].tab_investor;
+        document.getElementById('lbl-email').innerText = authTexts[lang].label_email;
+        document.getElementById('lbl-pass').innerText = authTexts[lang].label_pass;
+        document.getElementById('lbl-name').innerText = authTexts[lang].label_name;
+        document.getElementById('lbl-key').innerText = authTexts[lang].label_key;
+        document.getElementById('btn-login-p').innerText = authTexts[lang].btn_login;
+        document.getElementById('btn-login-i').innerText = authTexts[lang].btn_access;
+        document.getElementById('no-acc').innerHTML = authTexts[lang].no_account;
+        document.getElementById('lang-btn').innerText = lang.toUpperCase();
+    }
+
+    function switchAuthMode(mode) {
+        document.querySelectorAll('.auth-tab').forEach(t => t.classList.remove('active'));
+        document.getElementById('tab-' + mode).classList.add('active');
+        document.getElementById('projectForm').classList.toggle('hidden', mode !== 'project');
+        document.getElementById('investorForm').classList.toggle('hidden', mode !== 'investor');
+    }
+
+    function handleLogin(role) {
+        const btn = document.activeElement;
+        window.simulateLoading(btn, () => {
+            localStorage.setItem('userSession', 'true'); 
+            localStorage.setItem('userRole', role);
+            window.location.href = (role === 'project') ? 'porteur-dashboard.html' : 'investor.html';
+        });
+    }
+
+    window.toggleLang = () => {
+        const newLang = (localStorage.getItem('lang') || 'fr') === 'fr' ? 'en' : 'fr';
+        localStorage.setItem('lang', newLang);
+        applyAuthLang();
+    };
+
+    document.addEventListener('DOMContentLoaded', applyAuthLang);
+</script>
+</body>
+</html>

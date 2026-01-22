@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="fr" data-theme="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin | Croud-Invest</title>
+    <link rel="stylesheet" href="style.css">
+    <style>
+        .status-badge {
+            padding: 5px 12px;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            font-weight: bold;
+            display: inline-block;
+        }
+        .pending { background: rgba(255, 165, 0, 0.2); color: #ffa500; border: 1px solid #ffa500; }
+        .approved { background: rgba(0, 255, 136, 0.2); color: #00ff88; border: 1px solid #00ff88; }
+        
+        .admin-table {
+            width: 100%;
+            border-collapse: separate;
+            border-spacing: 0 10px;
+        }
+        .admin-table tr { background: rgba(255,255,255,0.03); transition: 0.3s; }
+        .admin-table tr:hover { background: rgba(255,255,255,0.08); }
+        .admin-table th, .admin-table td { padding: 15px; text-align: left; }
+        
+        .thumb-preview {
+            width: 50px; height: 50px; border-radius: 10px;
+            background: linear-gradient(45deg, var(--primary), var(--secondary));
+        }
+    </style>
+</head>
+<body>
+    <div class="liquid-bg"><div class="blob blob-1"></div></div>
+
+    <header class="glass-header">
+        <div class="logo">ADMIN PANEL</div>
+        <div style="display:flex; gap:10px; align-items:center;">
+            <a href="dashboard.html" style="color:var(--text); text-decoration:none; font-size:0.9rem; margin-right:10px;">← Dashboard</a>
+            <button onclick="toggleLang()" id="lang-btn" class="glass-panel" style="padding:5px 15px; border-radius:15px; cursor:pointer; background:transparent; color:var(--text); border:1px solid var(--glass-border);">FR</button>
+            <button onclick="toggleTheme()" class="glass-panel" style="padding:5px 10px; border-radius:50%; cursor:pointer; background:transparent; color:var(--text); border:1px solid var(--glass-border);">◑</button>
+        </div>
+    </header>
+
+    <main class="container">
+        <div class="glass-panel" style="margin-top: 20px;">
+            <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:25px;">
+                <h2 data-i18n="admin_panel">Validation des Projets</h2>
+                <span style="opacity:0.6; font-size:0.9rem;">2 projets en attente</span>
+            </div>
+            
+            <div style="overflow-x: auto;">
+                <table class="admin-table">
+                    <thead>
+                        <tr style="background:transparent; color:var(--primary);">
+                            <th>Aperçu</th>
+                            <th>Projet</th>
+                            <th>Porteur</th>
+                            <th>Objectif</th>
+                            <th>Statut</th>
+                            <th>Action</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><div class="thumb-preview" style="background: linear-gradient(45deg, #00f2ff, #0060ff);"></div></td>
+                            <td><b style="color:var(--text);">École Numérique Yaoundé</b><br><small style="opacity:0.6;">Éducation</small></td>
+                            <td>Jeanne M.</td>
+                            <td>2.000.000 FCFA</td>
+                            <td><span class="status-badge pending" data-i18n="status_pending">En attente</span></td>
+                            <td>
+                                <div style="display:flex; gap:8px;">
+                                    <button class="btn-main" style="padding:6px 12px; font-size:0.8rem;">Valider</button>
+                                    <button class="glass-panel" style="padding:6px 12px; font-size:0.8rem; color:var(--secondary);">Rejeter</button>
+                                </div>
+                            </td>
+                        </tr>
+
+                        <tr>
+                            <td><div class="thumb-preview" style="background: linear-gradient(45deg, #eb0028, #ffee00);"></div></td>
+                            <td><b style="color:var(--text);">Elevage Moderne Ouest</b><br><small style="opacity:0.6;">Agriculture</small></td>
+                            <td>Paul K.</td>
+                            <td>500.000 FCFA</td>
+                            <td><span class="status-badge approved" data-i18n="status_approved">Approuvé</span></td>
+                            <td><span style="opacity:0.4;">Aucune action</span></td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </main>
+
+    <script src="main.js"></script>
+</body>
+</html>
