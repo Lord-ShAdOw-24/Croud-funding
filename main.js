@@ -1,3 +1,4 @@
+
 const translations = {
     fr: {
         home: "Accueil", login: "Connexion", hero_title: "Investissez dans le Cameroun de Demain",
@@ -8,7 +9,11 @@ const translations = {
         status_pending: "En attente", status_approved: "Approuvé",
         wallet: "Mon Portefeuille", favorites: "Projets Favoris",
         submit_title: "Décrivez votre Vision", submit_btn: "Soumettre le Projet",
-        pay_title: "Confirmer l'investissement", pay_btn: "Payer Maintenant"
+        pay_title: "Confirmer l'investissement", pay_btn: "Payer Maintenant",
+        required_note: "* Indique les champs obligatoires",
+        error_fill_all: "Veuillez remplir tous les champs obligatoires avant de continuer.",
+        total_raised: "Total Collecté", my_projects: "Mes Projets en cours",
+        chat_with: "Discussion", fav: "Favoris"
     },
     en: {
         home: "Home", login: "Login", hero_title: "Invest in Cameroon's Future",
@@ -19,9 +24,14 @@ const translations = {
         status_pending: "Pending", status_approved: "Approved",
         wallet: "My Wallet", favorites: "Favorite Projects",
         submit_title: "Describe your Vision", submit_btn: "Submit Project",
-        pay_title: "Confirm Investment", pay_btn: "Pay Now"
+        pay_title: "Confirm Investment", pay_btn: "Pay Now",
+        required_note: "* Indicates mandatory fields",
+        error_fill_all: "Please fill in all mandatory fields before proceeding.",
+        total_raised: "Total Raised", my_projects: "Current Projects",
+        chat_with: "Chat", fav: "Favorites"
     }
 };
+
 
 let currentLang = localStorage.getItem('lang') || 'fr';
 let currentTheme = localStorage.getItem('theme') || 'dark';
@@ -41,6 +51,11 @@ function applyAllUpdates() {
 window.toggleLang = () => {
     currentLang = currentLang === 'fr' ? 'en' : 'fr';
     localStorage.setItem('lang', currentLang);
+    // On s'assure que le texte du bouton change sur toutes les pages
+    const langBtn = document.getElementById('lang-btn');
+    if (langBtn) {
+        langBtn.innerText = currentLang.toUpperCase();
+    }
     applyAllUpdates();
 };
 

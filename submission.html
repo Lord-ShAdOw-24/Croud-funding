@@ -17,58 +17,59 @@
         </div>
     </header>
 
-    <main class="container">
+        <main class="container">
         <div class="glass-panel" style="max-width: 800px; margin: 0 auto;">
-            <h2 class="mb-20 text-center">Décrivez votre Vision</h2>
-            <p class="text-center mb-20" style="opacity:0.7;">Votre projet sera soumis à validation par notre équipe Admin.</p>
+            <h2 class="mb-20 text-center" data-i18n="submit_title">Décrivez votre Vision</h2>
+            
+            <p class="form-note" data-i18n="required_note">* Indique les champs obligatoires</p>
 
             <form id="submissionForm">
                 <h3 style="color:var(--primary); margin-bottom:15px; border-bottom:1px solid var(--glass-border); padding-bottom:5px;">1. Porteur de Projet</h3>
                 <div class="grid" style="grid-template-columns: 1fr 1fr;">
                     <div>
-                        <label>Nom Complet</label>
+                        <label>Nom Complet <span class="required-star">*</span></label>
                         <input type="text" required>
                     </div>
                     <div>
-                        <label>Téléphone</label>
+                        <label>Téléphone <span class="required-star">*</span></label>
                         <input type="tel" required>
                     </div>
                 </div>
                 
                 <label>Liens Sociaux (Vérification)</label>
                 <div style="display:flex; gap:10px; margin-bottom:15px;">
-                    <input type="text" placeholder="Username GitHub / LinkedIn" style="margin-bottom:0;">
+                    <input type="text" placeholder="Username GitHub / LinkedIn (Optionnel)" style="margin-bottom:0;">
                     <button type="button" class="btn-main" style="padding: 10px 15px; font-size:0.8rem; background: var(--secondary);">Vérifier</button>
                 </div>
 
                 <h3 style="color:var(--primary); margin:25px 0 15px; border-bottom:1px solid var(--glass-border); padding-bottom:5px;">2. Détails du Projet</h3>
-                <label>Titre du Projet</label>
+                <label>Titre du Projet <span class="required-star">*</span></label>
                 <input type="text" placeholder="Ex: Agri-Tech Cameroun" required>
 
-                <label>Description Complète</label>
-                <textarea rows="6" placeholder="Décrivez votre projet, vos objectifs et l'impact..." required></textarea>
+                <label>Description Complète <span class="required-star">*</span></label>
+                <textarea rows="6" placeholder="Décrivez votre projet..." required></textarea>
 
-                <label>Objectif de Financement (FCFA)</label>
-                <input type="number" placeholder="Ex: 5000000">
+                <label>Objectif de Financement (FCFA) <span class="required-star">*</span></label>
+                <input type="number" placeholder="Ex: 5000000" required>
 
                 <h3 style="color:var(--primary); margin:25px 0 15px; border-bottom:1px solid var(--glass-border); padding-bottom:5px;">3. Médias</h3>
                 
-                <label>Images (Max 5 - Max 3Mo)</label>
+                <label>Images (Max 5) <span class="required-star">*</span></label>
                 <div class="file-upload" onclick="document.getElementById('imgInput').click()">
                     <span style="font-size:2rem;">📷</span><br>
                     Cliquez pour ajouter des images
-                    <input type="file" id="imgInput" multiple accept="image/*" style="display:none" onchange="alert('Images sélectionnées !')">
+                    <input type="file" id="imgInput" multiple accept="image/*" style="display:none" onchange="alert('Images sélectionnées !')" required>
                 </div>
 
                 <label style="margin-top:15px;">Vidéo Pitch (Max 10Mo)</label>
                 <div class="file-upload" onclick="document.getElementById('vidInput').click()">
                     <span style="font-size:2rem;">🎥</span><br>
-                    Cliquez pour ajouter une vidéo
+                    Cliquez pour ajouter une vidéo (Optionnel)
                     <input type="file" id="vidInput" accept="video/*" style="display:none">
                 </div>
 
                 <div style="margin-top: 40px; text-align: center;">
-                    <button type="submit" class="btn-main" style="width: 200px; font-size: 1.1rem;">Soumettre le Projet</button>
+                    <button type="submit" class="btn-main" style="width: 200px; font-size: 1.1rem;" data-i18n="submit_btn">Soumettre le Projet</button>
                 </div>
             </form>
         </div>
@@ -81,9 +82,10 @@
             e.preventDefault();
             const btn = e.target.querySelector('button[type="submit"]');
             window.simulateLoading(btn, () => {
-                alert("Votre projet a été soumis à l'équipe Admin pour validation !");
-                window.location.href = "dashboard.html";
-            });
+    alert("Votre projet a été soumis à l'équipe Admin pour validation !");
+    window.location.href = "porteur-dashboard.html"; // Changé de dashboard.html à porteur-dashboard.html
+});
+
         }
         const session = localStorage.getItem('userSession');
         if (!session) {
@@ -95,7 +97,7 @@
             e.preventDefault();
             window.simulateLoading(e.target.querySelector('button'), () => {
                 alert("Projet envoyé pour validation !");
-                window.location.href = "dashboard.html";
+                window.location.href = "porteur-dashboard.html";
             });
         };
 

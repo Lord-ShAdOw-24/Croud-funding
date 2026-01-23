@@ -12,14 +12,11 @@
         .auth-tabs { display: flex; justify-content: center; gap: 15px; margin-bottom: 20px; }
         .auth-tab { cursor: pointer; opacity: 0.5; padding-bottom: 5px; border-bottom: 2px solid transparent; transition: 0.3s; }
         .auth-tab.active { opacity: 1; border-color: var(--primary); color: var(--primary); }
-        @keyframes slideFadeIn {
-            from { opacity: 0; transform: translateX(50px); }
-            to { opacity: 1; transform: translateX(0); }
-        }
-        @keyframes slideFadeOut {
-            from { opacity: 1; transform: translateX(0); }
-            to { opacity: 0; transform: translateX(-50px); }
-        }
+        .required-star { color: var(--secondary); font-weight: bold; margin-left: 3px; }
+        .form-note { color:var(--text); opacity:0.6; font-size:0.8rem; margin-bottom:10px; }
+        
+        @keyframes slideFadeIn { from { opacity: 0; transform: translateX(50px); } to { opacity: 1; transform: translateX(0); } }
+        @keyframes slideFadeOut { from { opacity: 1; transform: translateX(0); } to { opacity: 0; transform: translateX(-50px); } }
         .fade-slide-in { animation: slideFadeIn 0.3s ease forwards; }
         .fade-slide-out { animation: slideFadeOut 0.3s ease forwards; }
     </style>
@@ -47,37 +44,32 @@
         </div>
 
         <form id="projectForm">
+            <p class="form-note" id="note-login">* Indique les champs obligatoires</p>
             <div class="field">
-                <label id="lbl-email">Email</label>
-                <input type="email" placeholder="votre@email.com">
+                <label id="lbl-email">Email <span class="required-star">*</span></label>
+                <input type="email" id="login-email" placeholder="votre@email.com">
             </div>
             <div class="field">
-                <label id="lbl-pass">Mot de passe</label>
-                <input type="password" placeholder="...">
+                <label id="lbl-pass">Mot de passe <span class="required-star">*</span></label>
+                <input type="password" id="login-pass" placeholder="...">
             </div>
-            <button type="button" class="btn-main" id="btn-login-p" style="width:100%" onclick="handleLogin('project')">Se connecter</button>
+            <button type="button" class="btn-main" id="btn-login-p" style="width:100%;" onclick="handleLogin('project')">Se connecter</button>
             <div style="text-align:center; margin-top:15px; font-size:0.9rem;" id="no-acc">
                 Pas de compte ? <a href="#" style="color:var(--primary);" onclick="switchToSignup('project')">S'inscrire</a>
-            </div>
-            <div style="margin-top:20px; text-align:center;">
-                <hr style="border-color:var(--border);">
-                <p id="or-p">OU</p>
-                <button type="button" class="btn-secondary" style="width:100%; margin-bottom:10px;" onclick="handleGoogleLogin('project')" id="btn-google-p">Continuer avec Google</button>
-                <button type="button" class="btn-secondary" style="width:100%;" onclick="handleGithubLogin('project')" id="btn-github-p">Continuer avec GitHub</button>
             </div>
         </form>
 
         <form id="investorForm" class="hidden">
+            <p class="form-note">* Indique les champs obligatoires</p>
             <div class="field">
-                <label id="lbl-name">Nom d'Investisseur</label>
-                <input type="text" placeholder="Ex: Invest_237">
+                <label id="lbl-name">Nom d'Investisseur <span class="required-star">*</span></label>
+                <input type="text" id="investor-name" placeholder="Ex: Invest_237">
             </div>
             <div class="field">
-                <label id="lbl-key">Clé d'accès (VIP)</label>
-                <input type="password" placeholder="****">
+                <label id="lbl-key">Clé d'accès (VIP) <span class="required-star">*</span></label>
+                <input type="password" id="investor-key" placeholder="****">
             </div>
             <button type="button" class="btn-main" id="btn-login-i" style="width:100%" onclick="handleLogin('investor')">Accéder à l'Espace</button>
-            
         </form>
     </div>
 </div>
@@ -93,64 +85,68 @@
         </div>
 
         <div class="auth-tabs">
-            <div class="auth-tab active" id="tab-signup-project" onclick="switchSignupMode('project')">Porteur de Projet</div>
+            <div class="auth-tab active" id="tab-signup-project">Porteur de Projet</div>
         </div>
 
-        <div id="signupProject" class="">
-            <div id="signupInfoProject" class="">
+        <div id="signupProject">
+            <div id="signupInfoProject">
+                <p class="form-note" id="note-signup">* Indique les champs obligatoires</p>
                 <div class="field">
-                    <label id="lbl-signup-name-project">Nom</label>
+                    <label id="lbl-signup-name-project">Nom <span class="required-star">*</span></label>
                     <input id="project-signup-name" type="text" placeholder="Nom">
                 </div>
                 <div class="field">
-                    <label id="lbl-signup-surname-project">Prénom</label>
+                    <label id="lbl-signup-surname-project">Prénom <span class="required-star">*</span></label>
                     <input id="project-signup-surname" type="text" placeholder="Prénom">
                 </div>
                 <div class="field">
-                    <label id="lbl-signup-domains-project">Domain(s) de prédilection</label>
+                    <label id="lbl-signup-domains-project">Domaine(s) <span class="required-star">*</span></label>
+                    <input id="project-signup-domains" type="text">
                 </div>
                 <div class="field">
-                    <label id="lbl-signup-email-project">Email</label>
+                    <label id="lbl-signup-email-project">Email <span class="required-star">*</span></label>
                     <input id="project-signup-email" type="email" placeholder="votre@email.com">
                 </div>
                 <div class="field">
-                    <label id="lbl-signup-github-project">Lien GitHub</label>
+                    <label id="lbl-signup-github-project">Lien GitHub (Optionnel)</label>
                     <input id="project-signup-github" type="text" placeholder="https://github.com/username">
                 </div>
-                <button type="button" class="btn-main" style="width:100%" id="btn-validate-project" onclick="handleValidateInfo('project')">Valider</button>
+                <button class="btn-main" id="btn-validate-project" style="width:100%; margin-top:10px;" onclick="handleValidateInfo('project')">Suivant</button>
             </div>
+
             <div id="signupVerifyProject" class="hidden">
                 <div class="field">
-                    <label id="lbl-signup-emailcode-project">Code de vérification email</label>
-                    <input id="project-verify-email" type="text" placeholder="Entrez le code reçu par email">
+                    <label id="lbl-signup-emailcode-project">Code Email <span class="required-star">*</span></label>
+                    <input id="project-verify-email" type="text" placeholder="Code: 1234">
                 </div>
                 <div class="field" id="project-verify-github-field">
-                    <label id="lbl-signup-githubcode-project">Code de vérification GitHub</label>
-                    <input id="project-verify-github" type="text" placeholder="Entrez le code reçu pour GitHub">
+                    <label id="lbl-signup-githubcode-project">Code GitHub <span class="required-star">*</span></label>
+                    <input id="project-verify-github" type="text" placeholder="Code: 5678">
                 </div>
                 <button type="button" class="btn-main" style="width:100%" id="btn-verify-project" onclick="handleVerify('project')">Vérifier</button>
             </div>
+
             <div id="signupCredentialsProject" class="hidden">
                 <div class="field">
-                    <label id="lbl-signup-username-project">Nom d'utilisateur</label>
-                    <input id="project-signup-username" type="text" placeholder="Username">
+                    <label id="lbl-signup-username-project">Username <span class="required-star">*</span></label>
+                    <input id="project-signup-username" type="text">
                 </div>
                 <div class="field">
-                    <label id="lbl-signup-password-project">Mot de passe</label>
-                    <input id="project-signup-password" type="password" placeholder="...">
+                    <label id="lbl-signup-password-project">Mot de passe <span class="required-star">*</span></label>
+                    <input id="project-signup-password" type="password">
                 </div>
                 <div class="field">
-                    <label id="lbl-signup-confirm-project">Confirmer mot de passe</label>
-                    <input id="project-signup-confirm" type="password" placeholder="...">
+                    <label id="lbl-signup-confirm-project">Confirmer <span class="required-star">*</span></label>
+                    <input id="project-signup-confirm" type="password">
                 </div>
                 <button type="button" class="btn-main" style="width:100%" id="btn-signup-project" onclick="handleSignup('project')">S'inscrire</button>
             </div>
+
             <div style="text-align:center; margin-top:15px; font-size:0.9rem;">
-                <a href="#" style="color:var(--primary);" onclick="switchToLogin('project')">Retour à la connexion</a>
+                <a href="#" id="link-back" style="color:var(--primary);" onclick="switchToLogin('project')">Retour à la connexion</a>
             </div>
         </div>
-
-     
+    </div>
 </div>
 
 <script src="main.js"></script>
@@ -166,22 +162,22 @@
             btn_login: "Se connecter",
             btn_access: "Accéder à l'Espace",
             no_account: 'Pas de compte ? <a href="#" style="color:var(--primary);" onclick="switchToSignup(\'project\')">S\'inscrire</a>',
-            or: "Ou",
-            btn_google: "Continuer avec Google",
-            btn_github: "Continuer avec GitHub",
             label_signup_name: "Nom",
             label_signup_surname: "Prénom",
-            label_signup_domains: "Domain(s) de prédilection",
+            label_signup_domains: "Domaine(s) de prédilection",
             label_signup_email: "Email",
-            label_signup_github: "Lien GitHub",
-            btn_validate: "Valider",
+            label_signup_github: "Lien GitHub (Optionnel)",
+            btn_validate: "Suivant",
             label_signup_emailcode: "Code de vérification email",
             label_signup_githubcode: "Code de vérification GitHub",
             btn_verify: "Vérifier",
             label_signup_username: "Nom d'utilisateur",
             label_signup_password: "Mot de passe",
             label_signup_confirm: "Confirmer mot de passe",
-            btn_signup: "S'inscrire"
+            btn_signup: "S'inscrire",
+            required_note: "* Indique les champs obligatoires",
+            error_fields: "Veuillez remplir tous les champs obligatoires (*)",
+            back_login: "Retour à la connexion"
         },
         en: {
             tab_project: "Project Creator",
@@ -192,68 +188,68 @@
             label_key: "Access Key (VIP)",
             btn_login: "Login",
             btn_access: "Access Dashboard",
-            no_account: 'No account yet? <a href="#" style="color:var(--primary);" onclick="switchToSignup(\'project\')">Sign up</a>',
-            or: "Or",
-            btn_google: "Continue with Google",
-            btn_github: "Continue with GitHub",
+            no_account: 'No account? <a href="#" style="color:var(--primary);" onclick="switchToSignup(\'project\')">Sign up</a>',
             label_signup_name: "Name",
             label_signup_surname: "Surname",
             label_signup_domains: "Preferred Domain(s)",
             label_signup_email: "Email",
-            label_signup_github: "GitHub Link",
-            btn_validate: "Validate",
-            label_signup_emailcode: "Email Verification Code",
-            label_signup_githubcode: "GitHub Verification Code",
+            label_signup_github: "GitHub Link (Optional)",
+            btn_validate: "Next",
+            label_signup_emailcode: "Email Code",
+            label_signup_githubcode: "GitHub Code",
             btn_verify: "Verify",
             label_signup_username: "Username",
             label_signup_password: "Password",
             label_signup_confirm: "Confirm Password",
-            btn_signup: "Sign up"
+            btn_signup: "Sign up",
+            required_note: "* Indicates mandatory fields",
+            error_fields: "Please fill in all mandatory fields (*)",
+            back_login: "Back to login"
         }
     };
 
     let currentRole = 'project';
     let userData = { project: {}, investor: {} };
 
-    function capitalize(str) {
-        return str.charAt(0).toUpperCase() + str.slice(1);
-    }
-
     function applyAuthLang() {
         const lang = localStorage.getItem('lang') || 'fr';
-        document.getElementById('tab-project').innerText = authTexts[lang].tab_project;
-        document.getElementById('tab-investor').innerText = authTexts[lang].tab_investor;
-        document.getElementById('lbl-email').innerText = authTexts[lang].label_email;
-        document.getElementById('lbl-pass').innerText = authTexts[lang].label_pass;
-        document.getElementById('lbl-name').innerText = authTexts[lang].label_name;
-        document.getElementById('lbl-key').innerText = authTexts[lang].label_key;
-        document.getElementById('btn-login-p').innerText = authTexts[lang].btn_login;
-        document.getElementById('btn-login-i').innerText = authTexts[lang].btn_access;
-        document.getElementById('no-acc').innerHTML = authTexts[lang].no_account;
-        document.getElementById('or-p').innerText = authTexts[lang].or;
-        document.getElementById('btn-google-p').innerText = authTexts[lang].btn_google;
-        document.getElementById('btn-github-p').innerText = authTexts[lang].btn_github;
+        const t = authTexts[lang];
 
-        // Signup labels
-        ['project', 'investor'].forEach(role => {
-            document.getElementById(`lbl-signup-name-${role}`).innerText = authTexts[lang].label_signup_name;
-            document.getElementById(`lbl-signup-surname-${role}`).innerText = authTexts[lang].label_signup_surname;
-            document.getElementById(`lbl-signup-domains-${role}`).innerText = authTexts[lang].label_signup_domains;
-            document.getElementById(`lbl-signup-email-${role}`).innerText = authTexts[lang].label_signup_email;
-            document.getElementById(`lbl-signup-github-${role}`).innerText = authTexts[lang].label_signup_github;
-            document.getElementById(`btn-validate-${role}`).innerText = authTexts[lang].btn_validate;
-            document.getElementById(`lbl-signup-emailcode-${role}`).innerText = authTexts[lang].label_signup_emailcode;
-            document.getElementById(`lbl-signup-githubcode-${role}`).innerText = authTexts[lang].label_signup_githubcode;
-            document.getElementById(`btn-verify-${role}`).innerText = authTexts[lang].btn_verify;
-            document.getElementById(`lbl-signup-username-${role}`).innerText = authTexts[lang].label_signup_username;
-            document.getElementById(`lbl-signup-password-${role}`).innerText = authTexts[lang].label_signup_password;
-            document.getElementById(`lbl-signup-confirm-${role}`).innerText = authTexts[lang].label_signup_confirm;
-            document.getElementById(`btn-signup-${role}`).innerText = authTexts[lang].btn_signup;
-        });
-
-        document.getElementById('tab-signup-project').innerText = authTexts[lang].tab_project;
+        // Header & Tabs
+        document.getElementById('tab-project').innerText = t.tab_project;
+        document.getElementById('tab-investor').innerText = t.tab_investor;
+        document.getElementById('tab-signup-project').innerText = t.tab_project;
         document.getElementById('lang-btn').innerText = lang.toUpperCase();
         document.getElementById('lang-btn-signup').innerText = lang.toUpperCase();
+
+        // Login
+        document.getElementById('lbl-email').innerHTML = t.label_email + ' <span class="required-star">*</span>';
+        document.getElementById('lbl-pass').innerHTML = t.label_pass + ' <span class="required-star">*</span>';
+        document.getElementById('lbl-name').innerHTML = t.label_name + ' <span class="required-star">*</span>';
+        document.getElementById('lbl-key').innerHTML = t.label_key + ' <span class="required-star">*</span>';
+        document.getElementById('btn-login-p').innerText = t.btn_login;
+        document.getElementById('btn-login-i').innerText = t.btn_access;
+        document.getElementById('no-acc').innerHTML = t.no_account;
+        document.getElementById('note-login').innerText = t.required_note;
+
+        // Signup
+        document.getElementById('note-signup').innerText = t.required_note;
+        document.getElementById('lbl-signup-name-project').innerHTML = t.label_signup_name + ' <span class="required-star">*</span>';
+        document.getElementById('lbl-signup-surname-project').innerHTML = t.label_signup_surname + ' <span class="required-star">*</span>';
+        document.getElementById('lbl-signup-domains-project').innerHTML = t.label_signup_domains + ' <span class="required-star">*</span>';
+        document.getElementById('lbl-signup-email-project').innerHTML = t.label_signup_email + ' <span class="required-star">*</span>';
+        document.getElementById('lbl-signup-github-project').innerText = t.label_signup_github;
+        document.getElementById('btn-validate-project').innerText = t.btn_validate;
+        document.getElementById('link-back').innerText = t.back_login;
+        
+        // Suite Signup (Verif & Creds)
+        document.getElementById('lbl-signup-emailcode-project').innerHTML = t.label_signup_emailcode + ' <span class="required-star">*</span>';
+        document.getElementById('lbl-signup-githubcode-project').innerHTML = t.label_signup_githubcode + ' <span class="required-star">*</span>';
+        document.getElementById('btn-verify-project').innerText = t.btn_verify;
+        document.getElementById('lbl-signup-username-project').innerHTML = t.label_signup_username + ' <span class="required-star">*</span>';
+        document.getElementById('lbl-signup-password-project').innerHTML = t.label_signup_password + ' <span class="required-star">*</span>';
+        document.getElementById('lbl-signup-confirm-project').innerHTML = t.label_signup_confirm + ' <span class="required-star">*</span>';
+        document.getElementById('btn-signup-project').innerText = t.btn_signup;
     }
 
     function switchAuthMode(mode) {
@@ -264,123 +260,102 @@
         document.getElementById('investorForm').classList.toggle('hidden', mode !== 'investor');
     }
 
-    function switchSignupMode(mode) {
-        currentRole = mode;
-        document.querySelectorAll('.auth-tab').forEach(t => t.classList.remove('active'));
-        document.getElementById('tab-signup-' + mode).classList.add('active');
-        document.getElementById('signupProject').classList.toggle('hidden', mode !== 'project');
-    }
-
     function switchToSignup(role) {
-        currentRole = role;
         document.getElementById('loginContainer').classList.add('fade-slide-out');
         setTimeout(() => {
             document.getElementById('loginContainer').classList.add('hidden');
+            document.getElementById('loginContainer').classList.remove('fade-slide-out');
             document.getElementById('signupContainer').classList.remove('hidden');
             document.getElementById('signupContainer').classList.add('fade-slide-in');
-            switchSignupMode(role);
-            resetSignupSteps(role);
+            resetSignupSteps();
         }, 300);
     }
 
-    function switchToLogin(role) {
+    function switchToLogin() {
         document.getElementById('signupContainer').classList.add('fade-slide-out');
         setTimeout(() => {
             document.getElementById('signupContainer').classList.add('hidden');
+            document.getElementById('signupContainer').classList.remove('fade-slide-out');
             document.getElementById('loginContainer').classList.remove('hidden');
             document.getElementById('loginContainer').classList.add('fade-slide-in');
-            switchAuthMode(role || currentRole);
         }, 300);
     }
 
-    function resetSignupSteps(role) {
-        const capRole = capitalize(role);
-        document.getElementById(`signupInfo${capRole}`).classList.remove('hidden');
-        document.getElementById(`signupVerify${capRole}`).classList.add('hidden');
-        document.getElementById(`signupCredentials${capRole}`).classList.add('hidden');
-        document.getElementById(`${role}-verify-github-field`).classList.remove('hidden');
+    function resetSignupSteps() {
+        document.getElementById('signupInfoProject').classList.remove('hidden');
+        document.getElementById('signupVerifyProject').classList.add('hidden');
+        document.getElementById('signupCredentialsProject').classList.add('hidden');
     }
 
     function handleValidateInfo(role) {
-        const capRole = capitalize(role);
-        userData[role] = {
-            name: document.getElementById(`${role}-signup-name`).value,
-            surname: document.getElementById(`${role}-signup-surname`).value,
-            domains: document.getElementById(`${role}-signup-domains`).value,
-            email: document.getElementById(`${role}-signup-email`).value,
-            github: document.getElementById(`${role}-signup-github`).value
-        };
-        if (!userData[role].email) {
-            alert('Email est obligatoire');
-            return;
-            
-        }
-        // Simulate sending codes
-        console.log('Codes sent: Email - 1234, GitHub - 5678 (if applicable)');
-        document.getElementById(`signupInfo${capRole}`).classList.add('hidden');
-        document.getElementById(`signupVerify${capRole}`).classList.remove('hidden');
-        document.getElementById(`${role}-verify-github-field`).classList.toggle('hidden', !userData[role].github);
-    }
+        const name = document.getElementById(`${role}-signup-name`).value.trim();
+        const surname = document.getElementById(`${role}-signup-surname`).value.trim();
+        const domains = document.getElementById(`${role}-signup-domains`).value.trim();
+        const email = document.getElementById(`${role}-signup-email`).value.trim();
+        const github = document.getElementById(`${role}-signup-github`).value.trim();
 
-    function handleVerify(role) {
-        const capRole = capitalize(role);
-        const emailCode = document.getElementById(`${role}-verify-email`).value;
-        const githubCode = document.getElementById(`${role}-verify-github`).value;
-        if (emailCode !== '1234') {
-            alert('Code email incorrect (utilisez 1234 pour simulation)');
+        if (!name || !surname || !domains || !email) {
+            alert(authTexts[localStorage.getItem('lang') || 'fr'].error_fields);
             return;
         }
-        if (userData[role].github && githubCode !== '5678') {
-            alert('Code GitHub incorrect (utilisez 5678 pour simulation)');
-            return;
-        }
-        document.getElementById(`signupVerify${capRole}`).classList.add('hidden');
-        document.getElementById(`signupCredentials${capRole}`).classList.remove('hidden');
-    }
 
-    function handleSignup(role) {
-        const password = document.getElementById(`${role}-signup-password`).value;
-        const confirm = document.getElementById(`${role}-signup-confirm`).value;
-        if (password !== confirm) {
-            alert('Les mots de passe ne correspondent pas');
-            return;
-        }
-        // Simulate signup
-        alert('Inscription réussie !');
-        switchToLogin(role);
+        userData[role] = { name, surname, domains, email, github };
+        document.getElementById('signupInfoProject').classList.add('hidden');
+        document.getElementById('signupVerifyProject').classList.remove('hidden');
+        document.getElementById(`${role}-verify-github-field`).classList.toggle('hidden', !github);
     }
 
     function handleLogin(role) {
+        let valid = false;
+        if (role === 'project') {
+            valid = document.getElementById('login-email').value && document.getElementById('login-pass').value;
+        } else {
+            valid = document.getElementById('investor-name').value && document.getElementById('investor-key').value;
+        }
+
+        if (!valid) {
+            alert(authTexts[localStorage.getItem('lang') || 'fr'].error_fields);
+            return;
+        }
+
         const btn = document.activeElement;
+        localStorage.setItem('userSession', 'true'); 
+        localStorage.setItem('userRole', role);
         window.simulateLoading(btn, () => {
-            localStorage.setItem('userSession', 'true'); 
-            localStorage.setItem('userRole', role);
             window.location.href = (role === 'project') ? 'porteur-dashboard.html' : 'investor.html';
         });
     }
 
-    function handleGoogleLogin(role) {
-        // Simulate verified
-        alert('Assuming Google email verified, logging in...');
-        handleLogin(role);
+    function handleVerify(role) {
+        const emailCode = document.getElementById(`${role}-verify-email`).value;
+        const githubCode = document.getElementById(`${role}-verify-github`).value;
+        
+        if (emailCode !== '1234') { alert('Code email: 1234'); return; }
+        if (userData[role].github && githubCode !== '5678') { alert('Code GitHub: 5678'); return; }
+
+        document.getElementById('signupVerifyProject').classList.add('hidden');
+        document.getElementById('signupCredentialsProject').classList.remove('hidden');
     }
 
-    function handleGithubLogin(role) {
-        // Simulate verified
-        alert('Assuming GitHub verified, logging in...');
-        handleLogin(role);
+    function handleSignup(role) {
+        const user = document.getElementById(`${role}-signup-username`).value;
+        const pass = document.getElementById(`${role}-signup-password`).value;
+        const conf = document.getElementById(`${role}-signup-confirm`).value;
+
+        if(!user || !pass || !conf) { alert(authTexts[localStorage.getItem('lang') || 'fr'].error_fields); return; }
+        if (pass !== conf) { alert('Mots de passe différents'); return; }
+
+        alert('Succès !');
+        switchToLogin();
     }
 
     window.toggleLang = () => {
-        const newLang = (localStorage.getItem('lang') || 'fr') === 'fr' ? 'en' : 'fr';
-        localStorage.setItem('lang', newLang);
+        const current = localStorage.getItem('lang') || 'fr';
+        localStorage.setItem('lang', current === 'fr' ? 'en' : 'fr');
         applyAuthLang();
     };
 
-    document.addEventListener('DOMContentLoaded', () => {
-        applyAuthLang();
-        // Hide GitHub fields initially if needed, but handled in validate
-    });
+    document.addEventListener('DOMContentLoaded', applyAuthLang);
 </script>
 </body>
 </html>

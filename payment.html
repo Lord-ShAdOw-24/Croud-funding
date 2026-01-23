@@ -23,14 +23,16 @@
         <a href="investor.html" style="color:var(--text);">Annuler</a>
     </header>
 
-    <main class="container" style="display:flex; justify-content:center;">
+       <main class="container" style="display:flex; justify-content:center;">
         <div class="glass-panel" style="width:100%; max-width:600px;">
-            <h2 class="mb-20">Confirmer l'investissement</h2>
+            <h2 class="mb-20" data-i18n="pay_title">Confirmer l'investissement</h2>
             
-            <label>Montant à investir (FCFA)</label>
-            <input type="number" value="50000" style="font-size:1.2rem; font-weight:bold; color:var(--primary);">
+            <p class="form-note" data-i18n="required_note">* Indique les champs obligatoires</p>
 
-            <label class="mt-20">Moyen de paiement</label>
+            <label>Montant à investir (FCFA) <span class="required-star">*</span></label>
+            <input type="number" id="pay-amount" value="50000" style="font-size:1.2rem; font-weight:bold; color:var(--primary);" required>
+
+            <label class="mt-20">Moyen de paiement <span class="required-star">*</span></label>
             <div class="grid" style="grid-template-columns: repeat(3, 1fr); gap:10px; margin-bottom:20px;">
                 <div class="method-card selected" onclick="selectMethod(this)">Orange Money</div>
                 <div class="method-card" onclick="selectMethod(this)">MTN MoMo</div>
@@ -38,26 +40,35 @@
             </div>
 
             <div id="payment-fields">
-                <label>Numéro de téléphone</label>
-                <input type="tel" placeholder="69X XX XX XX">
+                <label>Numéro de téléphone <span class="required-star">*</span></label>
+                <input type="tel" id="pay-phone" placeholder="69X XX XX XX" required>
             </div>
 
-            <button class="btn-main" style="width:100%; margin-top:20px;" onclick="processPayment()">Payer Maintenant</button>
+            <button class="btn-main" style="width:100%; margin-top:20px;" onclick="processPayment()" data-i18n="pay_btn">Payer Maintenant</button>
             
-            <p style="font-size:0.8rem; text-align:center; margin-top:15px; opacity:0.6;">
-                🔒 Transaction chiffrée SSL 256-bit.
-            </p>
-        </div>
+            </div>
     </main>
 
+
     <script src="main.js"></script>
-    <script>
+        <script>
         function selectMethod(el) {
             document.querySelectorAll('.method-card').forEach(c => c.classList.remove('selected'));
             el.classList.add('selected');
         }
 
         function processPayment() {
+            // Validation manuelle
+            const amount = document.getElementById('pay-amount').value;
+            const phone = document.getElementById('pay-phone').value;
+            const method = document.querySelector('.method-card.selected');
+
+            if (!amount || !phone || !method) {
+                // Utilisation de la traduction globale définie dans main.js
+                alert(translations[localStorage.getItem('lang') || 'fr'].error_fill_all);
+                return;
+            }
+
             const btn = document.querySelector('.btn-main');
             window.simulateLoading(btn, () => {
                 alert("Paiement initié ! Vérifiez votre téléphone pour valider.");

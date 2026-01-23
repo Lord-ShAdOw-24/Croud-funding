@@ -10,13 +10,22 @@
     <div class="liquid-bg"><div class="blob blob-2"></div></div>
 
     <header class="glass-header">
-        <div class="logo">ESPACE VIP</div>
-        <div style="display:flex; align-items:center; gap:15px;">
-            <span style="font-size:0.9rem;">Solde: <b style="color:var(--primary);">2.500.000 FCFA</b></span>
-            <div style="width:35px; height:35px; background:white; border-radius:50%;"></div>
-            <button onclick="toggleTheme()" class="glass-panel" style="padding:5px 10px; border-radius:50%; cursor:pointer;">◑</button>
-        </div>
-    </header>
+    <div class="logo">ESPACE VIP</div>
+    <div style="display:flex; align-items:center; gap:15px;">
+        <span style="font-size:0.9rem;">
+            <span data-i18n="wallet">Solde</span>: <b style="color:var(--primary);">2.500.000 FCFA</b>
+        </span>
+        <button onclick="toggleLang()" id="lang-btn" class="glass-panel" 
+                style="padding:5px 15px; border-radius:15px; cursor:pointer; background: transparent; color: var(--text); border: 1px solid var(--glass-border);">
+            FR
+        </button>
+        <button onclick="toggleTheme()" class="glass-panel" 
+                style="padding:5px 10px; border-radius:50%; cursor:pointer; background: transparent; color: var(--text); border: 1px solid var(--glass-border);">
+            ◑
+        </button>
+    </div>
+</header>
+
 
     <main class="container">
         <h2 style="margin-bottom:30px;">Opportunités Validées</h2>
