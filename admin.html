@@ -4,6 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Admin | Croud-Invest</title>
+    <link rel="icon" type="image/png" href="favicon.png">
     <link rel="stylesheet" href="style.css">
     <style>
         .status-badge {
@@ -29,6 +30,12 @@
             width: 50px; height: 50px; border-radius: 10px;
             background: linear-gradient(45deg, var(--primary), var(--secondary));
         }
+    .pay-logo {
+  height: 28px;
+  max-width: 90px;
+  object-fit: contain;
+  filter: brightness(0.95);
+}
     </style>
 </head>
 <body>
@@ -152,12 +159,11 @@
       <div style="margin-top:12px;">
         <div style="font-size:0.72rem; opacity:0.8; margin-bottom:8px;">PAIEMENTS ACCEPTÉS</div>
         <div style="display:flex; gap:10px; align-items:center; flex-wrap:wrap;">
-          <img src="/icons/visa.svg" class="pay-logo" alt="Visa">
-          <img src="/icons/mastercard.svg" class="pay-logo" alt="Mastercard">
-          <img src="/icons/binance.svg" class="pay-logo" alt="Binance Pay">
-          <img src="/icons/orangemoney.svg" class="pay-logo" alt="Orange Money">
-          <img src="/icons/mtnmomo.svg" class="pay-logo" alt="MTN MoMo">
-        </div>
+          <img src="https://upload.wikimedia.org/wikipedia/commons/5/5e/Visa_Inc._logo.svg" class="pay-logo" alt="Visa">
+<img src="https://upload.wikimedia.org/wikipedia/commons/2/2a/Mastercard-logo.svg" class="pay-logo" alt="Mastercard">
+<img src="https://cryptologos.cc/logos/binance-coin-bnb-logo.svg" class="pay-logo" alt="Binance Pay">
+<img src="https://upload.wikimedia.org/wikipedia/commons/f/fb/Orange_Money_logo.svg" class="pay-logo" alt="Orange Money">
+<img src="https://upload.wikimedia.org/wikipedia/commons/8/8e/MTN_Logo.svg" class="pay-logo" alt="MTN MoMo">        </div>
       </div>
     </div>
   </div>
@@ -177,5 +183,21 @@ document.addEventListener('DOMContentLoaded', ()=>{
     tbody.appendChild(tr);
   });
 });
-</script></body>
+function toggleTheme() {
+  const html = document.documentElement;
+  const current = html.getAttribute("data-theme");
+  const next = current === "dark" ? "light" : "dark";
+  html.setAttribute("data-theme", next);
+  localStorage.setItem("theme", next);
+}
+
+// restauration au chargement
+(function () {
+  const saved = localStorage.getItem("theme");
+  if (saved) {
+    document.documentElement.setAttribute("data-theme", saved);
+  }
+})();
+</script>
+</body>
 </html>

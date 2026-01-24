@@ -4,6 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Détails du Projet | Croud-Invest</title>
+    <link rel="icon" type="image/png" href="favicon.png">
     <link rel="stylesheet" href="style.css">
     <style>
         .project-header { display: grid; grid-template-columns: 1.5fr 1fr; gap: 30px; margin-bottom: 40px; }
@@ -36,43 +37,57 @@
     </header>
 
     <main class="container">
-<div class="project-header">
-  <!-- LEFT: project main with owner -->
-  <div class="glass-panel">
-    <div class="owner-panel">
-      <img id="ownerAvatar" class="owner-avatar" src="https://i.pravatar.cc/150?u=owner" alt="Initiateur">
-      <div class="owner-info">
-        <div class="owner-name" id="ownerName">Nom Initiateur</div>
-        <div class="owner-sub" id="ownerAge">Age • Ville</div>
-        <div style="opacity:0.8; font-size:0.95rem;" id="ownerRole">Fonction / Titre</div>
-      </div>
-    </div>
+<<div class="glass-panel">
 
-    <h2 id="projectTitle">Titre du Projet</h2>
-    <p id="projectShortDesc" style="opacity:0.85; margin-top:6px;">Description courte</p>
-
-    <div style="display:flex; gap:10px; margin-top:12px; flex-wrap:wrap;">
-      <button class="btn-main" onclick="quickSupport(currentProjectId)">Contribuer</button>
-      <a class="glass-panel" id="visitMediaBtn" style="display:inline-flex; align-items:center; gap:8px; text-decoration:none; cursor:pointer;">Voir médias</a>
-    </div>
-
-    <div style="margin-top:12px;" class="progress-container">
-      <div id="projectRaisedBar" class="progress-bar" data-width="0"></div>
-    </div>
-    <div class="progress-label">
-      <div id="projectRaisedLabel">0 FCFA collectés sur 0 FCFA</div>
-      <div id="projectPercent">0%</div>
-    </div>
-
-    <div id="mediaScroll" style="display:flex; gap:10px; margin-top:14px; overflow:auto;">
-      <!-- thumbnails injected here -->
-    </div>
-
-    <div style="margin-top:14px;">
-      <h4 style="margin-bottom:6px;">Description complète</h4>
-      <div id="projectDesc" style="line-height:1.6; opacity:0.95;"></div>
+  <!-- OWNER -->
+  <div class="owner-panel">
+    <img id="ownerAvatar" class="owner-avatar" src="https://i.pravatar.cc/150?u=owner" alt="Initiateur">
+    <div class="owner-info">
+      <div class="owner-name" id="ownerName">Nom Initiateur</div>
+      <div class="owner-sub" id="ownerAge">Age • Ville</div>
+      <div style="opacity:0.8; font-size:0.95rem;" id="ownerRole">Fonction / Titre</div>
     </div>
   </div>
+
+  <!-- 🔥 MEDIA SLIDER (AJOUTÉ) -->
+  <div id="projectMedia" class="media-slider" style="margin-top:18px;">
+    <div class="media-track" id="mediaTrack"></div>
+
+    <div class="slider-controls">
+      <button class="slider-left" id="sliderPrev">‹</button>
+      <div class="slider-dots" id="sliderDots"></div>
+      <button class="slider-right" id="sliderNext">›</button>
+    </div>
+  </div>
+
+  <!-- PROJECT INFO -->
+  <h2 id="projectTitle">Titre du Projet</h2>
+  <p id="projectShortDesc" style="opacity:0.85; margin-top:6px;">Description courte</p>
+
+  <div style="display:flex; gap:10px; margin-top:12px; flex-wrap:wrap;">
+    <button class="btn-main" onclick="quickSupport(currentProjectId)">Contribuer</button>
+    <a class="glass-panel" id="visitMediaBtn" style="display:inline-flex; align-items:center; gap:8px; text-decoration:none;">
+      Voir médias
+    </a>
+  </div>
+
+  <div style="margin-top:12px;" class="progress-container">
+    <div id="projectRaisedBar" class="progress-bar"></div>
+  </div>
+
+  <div class="progress-label">
+    <div id="projectRaisedLabel">0 FCFA collectés sur 0 FCFA</div>
+    <div id="projectPercent">0%</div>
+  </div>
+
+  <div id="mediaScroll" style="display:flex; gap:10px; margin-top:14px; overflow:auto;"></div>
+
+  <div style="margin-top:14px;">
+    <h4>Description complète</h4>
+    <div id="projectDesc" style="line-height:1.6;"></div>
+  </div>
+
+</div>
 
   <!-- RIGHT: Reviews carousel + chat -->
   <div style="display:flex; flex-direction:column; gap:16px;">
@@ -185,8 +200,166 @@
 
     <script src="main.js"></script>
 <script>
-/* Enhanced render + reviews carousel for details-projet.html */
-let currentProjectId = null;
+/* ===== Project media slider + lazy + fallback + blur ===== */
+(function(){
+  const FALLBACK = 'https://images.unsplash.com/photo-1503676260728-1c00da094a0b?auto=format&fit=crop&w=1200&q=80';
+
+  // lazy loader for images inside slider
+  const io = new IntersectionObserver((entries)=>{
+    entries.forEach(en=>{
+      const img = en.target;
+      if(en.isIntersecting){
+        const src = img.dataset.src;
+        if(src){ img.src = src; img.removeAttribute('data-src'); }
+        io.unobserve(img);
+      }
+    });
+  }, { root: null, rootMargin: '200px', threshold: 0.01 });
+
+  window.initProjectMedia = function(projectId){
+    const proj = (typeof projects !== 'undefined') ? projects.find(p=>p.id==projectId) : null;
+    if(!proj){ console.warn('Project not found', projectId); return; }
+
+    const track = document.getElementById('mediaTrack');
+    const dots = document.getElementById('sliderDots');
+    const prevBtn = document.getElementById('sliderPrev');
+    const nextBtn = document.getElementById('sliderNext');
+    if(!track || !dots) return;
+
+    // Build slides array: images first, then video as last slide (if any)
+    const slides = [];
+    if(Array.isArray(proj.images) && proj.images.length){
+      proj.images.forEach(url => slides.push({ type:'image', src:url }));
+    }
+    if(proj.video) slides.push({ type:'video', src:proj.video });
+
+    // Fallback: if no media, use fallback image
+    if(slides.length === 0) slides.push({ type:'image', src: FALLBACK });
+
+    // create DOM
+    track.innerHTML = '';
+    dots.innerHTML = '';
+    slides.forEach((s,i)=>{
+      const slide = document.createElement('div'); slide.className = 'slide';
+      const inner = document.createElement('div'); inner.className = 'media-inner';
+      // blur placeholder (tiny inline low-quality placeholder)
+      const blur = document.createElement('div'); blur.className = 'blur-placeholder';
+      blur.style.background = `linear-gradient(90deg, rgba(0,0,0,0.08), rgba(0,0,0,0.02))`;
+      inner.appendChild(blur);
+
+      if(s.type === 'image'){
+        const img = document.createElement('img');
+        img.alt = proj.title && proj.title.fr ? proj.title.fr : 'project image';
+        img.dataset.src = s.src; // lazy
+        img.loading = 'lazy';
+        img.className = 'slide-img';
+        // onload remove blur
+        img.onload = () => { blur.style.opacity = '0'; setTimeout(()=> blur.remove(),600); };
+        // fallback
+        img.onerror = () => { img.src = FALLBACK; };
+        inner.appendChild(img);
+        io.observe(img);
+      } else if(s.type === 'video'){
+        const vid = document.createElement('video');
+        vid.controls = true;
+        vid.preload = 'metadata';
+        vid.setAttribute('playsinline','');
+        // create source and lazy-load by setting src on intersect
+        const source = document.createElement('source');
+        source.dataset.src = s.src;
+        vid.appendChild(source);
+        // when source loaded -> remove blur
+        vid.onloadeddata = ()=> { blur.style.opacity='0'; setTimeout(()=> blur.remove(),600); };
+        // fallback poster
+        vid.onerror = ()=> { const poster = FALLBACK; vid.poster = poster; };
+        inner.appendChild(vid);
+        // observe source -> set src when near viewport
+        io.observe(vid);
+        // intersection handling sets source.src when in view:
+        io.observe(vid);
+      }
+      slide.appendChild(inner);
+      track.appendChild(slide);
+
+      // dot
+      const dot = document.createElement('button');
+      dot.className = 'dot' + (i===0 ? ' active' : '');
+      dot.dataset.index = i;
+      dot.ariaLabel = `Go to slide ${i+1}`;
+      dots.appendChild(dot);
+      dot.addEventListener('click', ()=> goTo(i));
+    });
+
+    // Slider controls & state
+    let idx = 0;
+    const total = slides.length;
+    let autoplayTimer = null;
+    function update(){
+      track.style.transform = `translateX(-${idx * 100}%)`;
+      Array.from(dots.children).forEach((d,di)=> d.classList.toggle('active', di===idx));
+    }
+    function goTo(i){
+      idx = Math.max(0, Math.min(total-1, i));
+      update();
+      resetAutoplay();
+    }
+    prevBtn.onclick = ()=> goTo(idx - 1);
+    nextBtn.onclick = ()=> goTo(idx + 1);
+
+    // autoplay (only if more than 1 slide)
+    function startAutoplay(){
+      if(autoplayTimer || total < 2) return;
+      autoplayTimer = setInterval(()=> { idx = (idx + 1) % total; update(); }, 4000);
+    }
+    function stopAutoplay(){ if(autoplayTimer){ clearInterval(autoplayTimer); autoplayTimer = null; } }
+    function resetAutoplay(){ stopAutoplay(); startAutoplay(); }
+
+    // pause on hover
+    const slider = document.getElementById('projectMedia');
+    if(slider){
+      slider.addEventListener('mouseenter', stopAutoplay);
+      slider.addEventListener('mouseleave', startAutoplay);
+    }
+
+    update();
+    startAutoplay();
+
+    // Extra: when IntersectionObserver sees a <video> element, set its source(s)
+    const vidSources = track.querySelectorAll('video source[data-src]');
+    vidSources.forEach(srcEl=>{
+      // observe parent video element
+      const videoEl = srcEl.closest('video');
+      if(!videoEl) return;
+      const obs = new IntersectionObserver((entries, o)=>{
+        entries.forEach(en=>{
+          if(en.isIntersecting){
+            const data = srcEl.dataset.src;
+            if(data && !srcEl.src){
+              srcEl.src = data;
+              videoEl.load();
+            }
+            o.disconnect();
+          }
+        });
+      }, { rootMargin: '300px' });
+      obs.observe(videoEl);
+    });
+
+    // ensure images fallback if still broken after some time
+    setTimeout(()=> {
+      track.querySelectorAll('img').forEach(img=>{ if(!img.complete || img.naturalWidth===0) img.src = FALLBACK; });
+    }, 2000);
+  };
+
+  // small helper: if user navigates to details-projet.html?id=xxx -> initialize automatically
+  document.addEventListener('DOMContentLoaded', ()=>{
+    if(document.getElementById('mediaTrack')){
+      const qp = new URLSearchParams(location.search);
+      const id = qp.get('id') || document.body.dataset.projectId || null;
+      if(id) window.initProjectMedia(id);
+    }
+  });
+})();let currentProjectId = null;
 let carouselAutoTimer = null;
 let loadedReviewsCount = 0;
 const REVIEWS_BATCH = 10;
