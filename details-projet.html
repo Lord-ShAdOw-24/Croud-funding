@@ -1,0 +1,397 @@
+<!DOCTYPE html>
+<html lang="fr" data-theme="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Détails du Projet | Croud-Invest</title>
+    <link rel="stylesheet" href="style.css">
+    <style>
+        .project-header { display: grid; grid-template-columns: 1.5fr 1fr; gap: 30px; margin-bottom: 40px; }
+        .star-rating { color: var(--accent); font-size: 1.5rem; cursor: pointer; }
+        .team-section { display: flex; gap: 20px; margin-top: 20px; }
+        .team-member { text-align: center; }
+        .team-img { width: 80px; height: 80px; border-radius: 50%; object-fit: cover; border: 2px solid var(--primary); }
+        .chat-box { height: 400px; overflow-y: auto; background: rgba(0,0,0,0.2); border-radius: 15px; padding: 20px; margin-bottom: 15px; display: flex; flex-direction: column; gap: 15px; }
+        .msg { max-width: 80px; padding: 12px; border-radius: 15px; position: relative; max-width: 80%; }
+        .msg-left { align-self: flex-start; background: var(--glass-border); }
+        .msg-right { align-self: flex-end; background: var(--primary); color: #000; font-weight: 500; }
+        .msg-admin { align-self: center; background: #333; color: #aaa; font-size: 0.8rem; }
+        .msg-actions { position: absolute; top: 5px; right: 10px; cursor: pointer; opacity: 0.5; }
+        .reply-tag { font-size: 0.7rem; display: block; margin-bottom: 5px; opacity: 0.7; text-decoration: underline; }
+    </style>
+</head>
+<body>
+    <header class="glass-header">
+        <div style="display:flex; align-items:center; gap:8px;">
+  <img src="logo.jpg" alt="Croud-Invest" class="site-logo">
+  <div style="display:flex;flex-direction:column;">
+    <div style="font-weight:900; color:var(--primary);">CROUD-INVEST</div>
+    <div style="font-size:0.75rem; opacity:0.75;">Investissez dans le Cameroun de Demain</div>
+  </div>
+</div>
+        <div class="header-actions">
+    <button id="lang-btn" onclick="toggleLang()" class="glass-btn">FR</button>
+    <button onclick="toggleTheme()" class="glass-btn">◑</button>
+</div>
+    </header>
+
+    <main class="container">
+<div class="project-header">
+  <!-- LEFT: project main with owner -->
+  <div class="glass-panel">
+    <div class="owner-panel">
+      <img id="ownerAvatar" class="owner-avatar" src="https://i.pravatar.cc/150?u=owner" alt="Initiateur">
+      <div class="owner-info">
+        <div class="owner-name" id="ownerName">Nom Initiateur</div>
+        <div class="owner-sub" id="ownerAge">Age • Ville</div>
+        <div style="opacity:0.8; font-size:0.95rem;" id="ownerRole">Fonction / Titre</div>
+      </div>
+    </div>
+
+    <h2 id="projectTitle">Titre du Projet</h2>
+    <p id="projectShortDesc" style="opacity:0.85; margin-top:6px;">Description courte</p>
+
+    <div style="display:flex; gap:10px; margin-top:12px; flex-wrap:wrap;">
+      <button class="btn-main" onclick="quickSupport(currentProjectId)">Contribuer</button>
+      <a class="glass-panel" id="visitMediaBtn" style="display:inline-flex; align-items:center; gap:8px; text-decoration:none; cursor:pointer;">Voir médias</a>
+    </div>
+
+    <div style="margin-top:12px;" class="progress-container">
+      <div id="projectRaisedBar" class="progress-bar" data-width="0"></div>
+    </div>
+    <div class="progress-label">
+      <div id="projectRaisedLabel">0 FCFA collectés sur 0 FCFA</div>
+      <div id="projectPercent">0%</div>
+    </div>
+
+    <div id="mediaScroll" style="display:flex; gap:10px; margin-top:14px; overflow:auto;">
+      <!-- thumbnails injected here -->
+    </div>
+
+    <div style="margin-top:14px;">
+      <h4 style="margin-bottom:6px;">Description complète</h4>
+      <div id="projectDesc" style="line-height:1.6; opacity:0.95;"></div>
+    </div>
+  </div>
+
+  <!-- RIGHT: Reviews carousel + chat -->
+  <div style="display:flex; flex-direction:column; gap:16px;">
+    <div class="glass-panel reviews-carousel-wrap">
+      <h3>Avis des contributeurs</h3>
+      <div class="reviews-carousel" id="reviewsCarousel" tabindex="0" aria-label="Avis contributeurs">
+        <!-- cards appended by JS -->
+      </div>
+      <div class="carousel-controls">
+        <button id="seeMoreBtn" class="btn-see-more">Voir plus</button>
+      </div>
+    </div>
+
+    <div class="glass-panel">
+            <h3>Espace de Discussion</h3>
+            <div class="chat-box" id="chatBox">
+                <div class="msg msg-left">
+                    <span class="msg-actions">⋮</span>
+                    Quel est le retour sur investissement prévu ?
+                </div>
+                <div class="msg msg-right">
+                    <span class="reply-tag">En réponse à: Quel est le retour...</span>
+                    Nous prévoyons 15% après 18 mois d'exploitation.
+                </div>
+                <div class="msg msg-admin">Message supprimé par l'administrateur</div>
+            </div>
+            <div style="display:flex; gap:10px;">
+                <input type="text" placeholder="Posez une question..." style="margin-bottom:0;">
+                <button class="btn-main">Envoyer</button>
+            </div>
+        </div>
+  </div>
+</div>
+        </div>
+
+    </main>
+    <footer class="site-footer">
+  <div class="footer-grid">
+    <div class="footer-col">
+      <div style="display:flex;align-items:center;gap:12px;">
+        <img src="logo.jpg" alt="Croud-Invest" style="width:44px;height:44px;border-radius:8px;object-fit:cover;">
+        <div>
+          <div style="font-weight:900;color:var(--primary);">CROUD-INVEST</div>
+          <div style="font-size:0.85rem;opacity:0.75;">Le futur de l'investissement participatif au Cameroun.</div>
+        </div>
+      </div>
+      <p style="font-size:0.85rem; opacity:0.7; margin-top:12px;">Sécurisé, transparent et local-first.</p>
+      <div class="social-links" style="margin-top:12px;">
+        <a href="https://t.me/tonchannel" aria-label="Telegram" target="_blank" class="social-icon">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M22 2L2 12.5 9.5 15 12 22 22 2z" fill="currentColor"/></svg>
+        </a>
+        <a href="https://twitter.com/toncompte" aria-label="X" target="_blank" class="social-icon">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M23 3a10.9 10.9 0 0 1-3.14 1.53A4.48 4.48 0 0 0 22.43.36a9 9 0 0 1-2.86 1.1A4.52 4.52 0 0 0 12 4.77 12.83 12.83 0 0 1 1.67 2.15 4.5 4.5 0 0 0 3.08 8.6 4.42 4.42 0 0 1 .9 7.9v.06A4.52 4.52 0 0 0 4.5 12.9a4.52 4.52 0 0 1-2 .08 4.52 4.52 0 0 0 4.22 3.13A9.06 9.06 0 0 1 0 19.54 12.8 12.8 0 0 0 6.92 21c8.28 0 12.82-6.86 12.82-12.82 0-.2 0-.39-.01-.58A9.2 9.2 0 0 0 23 3z" fill="currentColor"/></svg>
+        </a>
+        <a href="https://github.com/tonprofile" aria-label="GitHub" target="_blank" class="social-icon">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 .5a12 12 0 0 0-3.79 23.4c.6.11.82-.26.82-.58v-2.05c-3.34.73-4.04-1.6-4.04-1.6-.55-1.4-1.34-1.78-1.34-1.78-1.09-.75.08-.74.08-.74 1.2.09 1.83 1.24 1.83 1.24 1.07 1.83 2.8 1.3 3.48.99.11-.78.42-1.3.76-1.6-2.66-.3-5.46-1.33-5.46-5.9 0-1.3.47-2.36 1.24-3.19-.12-.3-.54-1.52.12-3.16 0 0 1-.32 3.3 1.22a11.5 11.5 0 0 1 6 0c2.29-1.54 3.29-1.22 3.29-1.22.66 1.64.24 2.86.12 3.16.77.83 1.24 1.9 1.24 3.19 0 4.58-2.8 5.6-5.47 5.9.43.36.82 1.08.82 2.18v3.23c0 .32.22.7.83.58A12 12 0 0 0 12 .5z" fill="currentColor"/></svg>
+        </a>
+        <a href="https://wa.me/2376XXXXXXXX" aria-label="WhatsApp" target="_blank" class="social-icon">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M20.52 3.48A11.81 11.81 0 0 0 12 .25 11.8 11.8 0 0 0 3.48 3.5 11.79 11.79 0 0 0 .25 12c0 2.04.54 3.95 1.57 5.6L.01 24l6.7-1.77A11.8 11.8 0 0 0 12 23.75c2.04 0 3.95-.54 5.6-1.57A11.82 11.82 0 0 0 23.75 12 11.8 11.8 0 0 0 20.52 3.48zM12 21.5c-1.87 0-3.68-.5-5.25-1.4l-.38-.23-3.98 1.05 1.05-3.88-.24-.39A9.6 9.6 0 0 1 2.5 12c0-5.2 4.22-9.42 9.5-9.42 2.53 0 4.9.98 6.7 2.78 1.8 1.8 2.78 4.17 2.78 6.7 0 5.27-4.22 9.5-9.5 9.5z" fill="currentColor"/></svg>
+        </a>
+      </div>
+    </div>
+
+    <div class="footer-col">
+      <h4>Accès Rapides</h4>
+      <ul>
+        <li><a href="index.html">Accueil</a></li>
+        <li><a href="investor.html">Investir</a></li>
+        <li><a href="submission.html">Lancer un projet</a></li>
+        <li><a href="projects-success.html">Projets réussis</a></li>
+      </ul>
+    </div>
+
+    <div class="footer-col">
+      <h4>Bon à savoir</h4>
+      <ul>
+        <li><a href="how-it-works.html">Comment ça marche ?</a></li>
+        <li><a href="terms.html">Conditions d'utilisation</a></li>
+        <li><a href="privacy.html">Politique de confidentialité</a></li>
+        <li><a href="faq.html">F.A.Q</a></li>
+      </ul>
+    </div>
+
+    <div class="footer-col">
+      <h4>Nos services</h4>
+      <ul>
+        <li><a href="services.html#company">Notre entreprise</a></li>
+        <li><a href="services.html#bot">Bot Development</a></li>
+        <li><a href="services.html#market">Online Market</a></li>
+        <li><a href="services.html#cv">CV Host</a></li>
+        <li><a href="services.html#flyers">Flyers Supply</a></li>
+        <li><a href="services.html#followup">Project Follow-up</a></li>
+      </ul>
+
+      <div style="margin-top:12px;">
+        <div style="font-size:0.72rem; opacity:0.8; margin-bottom:8px;">PAIEMENTS ACCEPTÉS</div>
+        <div style="display:flex; gap:10px; align-items:center; flex-wrap:wrap;">
+          <img src="/icons/visa.svg" class="pay-logo" alt="Visa">
+          <img src="/icons/mastercard.svg" class="pay-logo" alt="Mastercard">
+          <img src="/icons/binance.svg" class="pay-logo" alt="Binance Pay">
+          <img src="/icons/orangemoney.svg" class="pay-logo" alt="Orange Money">
+          <img src="/icons/mtnmomo.svg" class="pay-logo" alt="MTN MoMo">
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="footer-bottom">&copy; 2025 Croud Funding. Tous droits réservés.</div>
+</footer>
+
+    <script src="main.js"></script>
+<script>
+/* Enhanced render + reviews carousel for details-projet.html */
+let currentProjectId = null;
+let carouselAutoTimer = null;
+let loadedReviewsCount = 0;
+const REVIEWS_BATCH = 10;
+const INITIAL_LOAD = 12;
+
+function readProjectsFromStorage(){
+  const p = JSON.parse(localStorage.getItem('cf_projects_v1') || 'null');
+  return p || [];
+}
+
+function renderProjectDetails(){
+  const qp = new URLSearchParams(location.search);
+  currentProjectId = qp.get('id') || localStorage.getItem('selectedProject');
+  const projects = readProjectsFromStorage();
+  const project = projects.find(x => x.id === currentProjectId) || projects[0] || null;
+  if(!project){
+    // fallback: show basic
+    document.getElementById('projectTitle').innerText = 'Projet introuvable';
+    return;
+  }
+
+  // Owner fields (if present)
+  const owner = project.owner || { name:'Initiateur Anonyme', age:'—', city:'—', role:'' , avatar: 'https://i.pravatar.cc/150?u=' + (project.id||Date.now()) };
+  document.getElementById('ownerAvatar').src = owner.avatar;
+  document.getElementById('ownerName').innerText = owner.name;
+  document.getElementById('ownerAge').innerText = (owner.age ? owner.age + ' ans • ' : '') + (owner.city || '');
+  document.getElementById('ownerRole').innerText = owner.role || '';
+
+  // Project main
+  document.getElementById('projectTitle').innerText = project.title && (project.title.fr || project.title.en) ? (project.title.fr || project.title.en) : project.title || 'Projet';
+  document.getElementById('projectShortDesc').innerText = project.desc?.fr || project.desc?.en || '';
+  document.getElementById('projectDesc').innerHTML = project.longDesc || project.desc?.fr || project.desc?.en || '';
+
+  // progress
+  const pct = Math.min(100, Math.round((project.raised / project.goal) * 100));
+  document.getElementById('projectRaisedLabel').innerText = (project.raised? Number(project.raised).toLocaleString('fr-FR') : '0') + ' FCFA collectés sur ' + (project.goal? Number(project.goal).toLocaleString('fr-FR') : '0') + ' FCFA';
+  document.getElementById('projectPercent').innerText = pct + '%';
+  const bar = document.getElementById('projectRaisedBar');
+  if(bar){ bar.setAttribute('data-width', pct); bar.style.width = pct + '%'; }
+
+  // media thumbnails
+  const mediaWrap = document.getElementById('mediaScroll');
+  mediaWrap.innerHTML = '';
+  const imgs = project.images || [];
+  imgs.forEach(src=>{
+    const el = document.createElement('img');
+    el.src = src;
+    el.style.width = '120px'; el.style.height = '80px'; el.style.objectFit = 'cover';
+    el.style.borderRadius = '8px'; el.style.cursor='pointer';
+    el.addEventListener('click', ()=> openMediaViewer(src));
+    mediaWrap.appendChild(el);
+  });
+  if(project.video){
+    const v = document.createElement('div');
+    v.style.minWidth = '180px';
+    v.innerHTML = '<video style="width:180px;height:80px;object-fit:cover;border-radius:8px;" src="'+project.video+'" controls muted preload="metadata"></video>';
+    mediaWrap.appendChild(v);
+  }
+
+  // render reviews
+  loadedReviewsCount = 0;
+  renderReviewsCarousel(true);
+
+  // render existing chat messages for project
+  renderChat(currentProjectId);
+}
+
+/* ---------- Reviews carousel ---------- */
+function fetchReviews(projectId){
+  const all = JSON.parse(localStorage.getItem('cf_msgs_v1') || '[]');
+  return all.filter(m => m.projectId === projectId && m.type === 'review' && !m.deleted).sort((a,b)=>b.ts - a.ts);
+}
+
+function renderReviewsCarousel(firstLoad){
+  const carousel = document.getElementById('reviewsCarousel');
+  carousel.innerHTML = '';
+  const all = fetchReviews(currentProjectId);
+  const initial = Math.min(all.length, Math.max(INITIAL_LOAD, 4));
+  const toLoad = (loadedReviewsCount === 0) ? initial : Math.min(all.length, loadedReviewsCount);
+  // if firstLoad, set loadedReviewsCount to initial; else keep previous loadedReviewsCount
+  if(firstLoad) loadedReviewsCount = initial;
+  // load items up to loadedReviewsCount
+  const items = all.slice(0, loadedReviewsCount);
+
+  items.forEach(r =>{
+    const card = document.createElement('div'); card.className = 'review-card';
+    const avatar = document.createElement('img'); avatar.className = 'review-avatar';
+    avatar.src = r.photoData || 'https://i.pravatar.cc/150?u=rev'+r.id;
+    const name = document.createElement('div'); name.className='review-name'; name.innerText = r.displayName || 'Contributeur anonyme';
+    const meta = document.createElement('div'); meta.className='review-meta'; meta.innerText = ((r.title||'') + (r.enterprise ? ' • '+r.enterprise : '')).trim();
+    const text = document.createElement('div'); text.className='review-text'; text.innerText = r.text || '';
+    card.appendChild(avatar); card.appendChild(name); if(meta.innerText) card.appendChild(meta); card.appendChild(text);
+    carousel.appendChild(card);
+  });
+
+  // if there are more reviews than loadedReviewsCount show see more button otherwise hide
+  const allLen = all.length;
+  const seeBtn = document.getElementById('seeMoreBtn');
+  if(allLen > loadedReviewsCount) { seeBtn.style.display = 'inline-block'; }
+  else { seeBtn.style.display = 'none'; }
+
+  // (re)start auto-scroll
+  startAutoScroll();
+}
+
+/* Voir plus -> load next batch */
+document.addEventListener('click', (e)=>{
+  if(e.target && e.target.id === 'seeMoreBtn'){
+    const all = fetchReviews(currentProjectId);
+    const remaining = all.length - loadedReviewsCount;
+    const add = Math.min(remaining, REVIEWS_BATCH);
+    if(add <= 0) return;
+    loadedReviewsCount += add;
+    renderReviewsCarousel(false);
+    // scroll to newly added cards
+    const carousel = document.getElementById('reviewsCarousel');
+    setTimeout(()=>{ carousel.scrollLeft = carousel.scrollWidth; }, 250);
+  }
+});
+
+/* Auto scroll logic */
+function startAutoScroll(){
+  stopAutoScroll();
+  const carousel = document.getElementById('reviewsCarousel');
+  if(!carousel) return;
+  let direction = 1;
+  carousel.addEventListener('mouseenter', stopAutoScroll);
+  carousel.addEventListener('mouseleave', startAutoScroll);
+  carouselAutoTimer = setInterval(()=>{
+    const cardWidth = carousel.querySelector('.review-card') ? carousel.querySelector('.review-card').clientWidth + 16 : carousel.clientWidth / 4;
+    const max = carousel.scrollWidth - carousel.clientWidth;
+    if(max <= 0) return;
+    let next = carousel.scrollLeft + direction * cardWidth;
+    if(next >= max) { next = max; direction = -1; }
+    if(next <= 0) { next = 0; direction = 1; }
+    carousel.scrollTo({left: next, behavior:'smooth'});
+  }, 2800);
+}
+
+function stopAutoScroll(){
+  if(carouselAutoTimer) { clearInterval(carouselAutoTimer); carouselAutoTimer = null; }
+}
+
+/* open media viewer (simple) */
+function openMediaViewer(src){
+  const w = window.open('', '_blank');
+  w.document.write('<img src="'+src+'" style="max-width:100%;height:auto;">');
+}
+
+/* ---------- Chat ---------- */
+function renderChat(projectId){
+  const box = document.getElementById('chatBox'); if(!box) return;
+  box.innerHTML = '';
+  const all = JSON.parse(localStorage.getItem('cf_msgs_v1') || '[]');
+  const msgs = all.filter(m => m.projectId === projectId && m.type !== 'review' && !m.deleted).sort((a,b)=>a.ts - b.ts);
+  msgs.forEach(m=>{
+    const div = document.createElement('div'); div.className = 'msg ' + (m.role==='admin' ? 'msg-admin' : (m.role==='investor' ? 'msg-right' : 'msg-left'));
+    let header = '<div style="font-size:0.82rem; opacity:0.8; margin-bottom:6px;">' + (m.user || '') + '</div>';
+    div.innerHTML = header + '<div>' + (m.text || '') + '</div>';
+    box.appendChild(div);
+  });
+  box.scrollTop = box.scrollHeight;
+}
+
+function chatSend(){
+  const input = document.getElementById('chatInput'); if(!input) return;
+  const text = input.value.trim(); if(!text) return;
+  const session = JSON.parse(localStorage.getItem('userSession')||'null') || { role:'guest', name:'Invité' };
+  const m = { id: Date.now(), projectId: currentProjectId, user: session.name || session.role, role: session.role || 'guest', text, ts: Date.now() };
+  const msgs = JSON.parse(localStorage.getItem('cf_msgs_v1')||'[]'); msgs.push(m); localStorage.setItem('cf_msgs_v1', JSON.stringify(msgs));
+  input.value = '';
+  renderChat(currentProjectId);
+}
+
+/* init */
+document.addEventListener('DOMContentLoaded', ()=>{
+  // override previous render if any
+  renderProjectDetails();
+});
+
+let currentProjectId = null;
+document.addEventListener('DOMContentLoaded', ()=>{
+  const qp = new URLSearchParams(location.search);
+  currentProjectId = qp.get('id') || localStorage.getItem('selectedProject');
+  renderProjectDetails();
+});
+
+function submitReview(){
+  const text = document.getElementById('reviewText').value.trim();
+  const name = document.getElementById('reviewName').value.trim();
+  if(!text){ alert('Veuillez écrire votre avis.'); return; }
+  const session = JSON.parse(localStorage.getItem('userSession')||'null');
+  const displayName = name || (session && session.name) || 'Investisseur anonyme';
+  const msg = { id:Date.now(), projectId:currentProjectId, type:'review', text, displayName, ts:Date.now() };
+  const msgs = JSON.parse(localStorage.getItem('cf_msgs_v1')||'[]'); msgs.push(msg); localStorage.setItem('cf_msgs_v1', JSON.stringify(msgs));
+  document.getElementById('reviewForm').style.display='none';
+  renderReviews(currentProjectId);
+}
+
+function chatSend(){
+  const text = document.getElementById('chatInput').value.trim();
+  if(!text) return;
+  sendMessage(currentProjectId, text);
+  document.getElementById('chatInput').value = '';
+}
+    </script>
+</body>
+</html>
