@@ -40,89 +40,15 @@
                 <a href="#projets" class="glass-panel" style="text-decoration: none; color: var(--text); padding: 12px 30px; border-radius: 14px;" data-i18n="cta_discover">Découvrir</a>
             </div>
             <div style="margin-top:18px; text-align:center;">
-  <button class="glass-btn" onclick="goToAuth()" style="padding:10px 18px;">
-    🔐 Log in / Sign up
-  </button>
+  <button class="glass-btn" onclick="goToAuth()" style="padding:10px 18px;" data-i18n="auth_button">🔐 Log in / Sign up</button>
 </div>
         </section>
 
         <section id="projets" class="mt-20">
             <h2 class="mb-20" data-i18n="popular_projects">Projets à la Une</h2>
             
-            <div class="projects-grid">
-                <div class="glass-panel project-card" onclick="checkAccess('details-projet.html')">
-                    <img src="https://images.unsplash.com/photo-1595113340741-9d2914bc2193?auto=format&fit=crop&w=800&q=80" class="card-img" alt="Agri">
-                    <div class="card-meta">
-                        <span class="timer-badge">◑ 12 jours restants</span>
-                        <span class="contributors-count">24 contributeurs</span>
-                    </div>
-                    <h3>Agri-Tech Cameroun</h3>
-                    <div class="progress-container"><div class="progress-bar" data-width="65"></div></div>
-<div class="progress-label">
-  <div class="small" id="p1-label">812,500 FCFA collectés sur 1,250,000 FCFA</div>
-  <div style="font-weight:700;" id="p1-pct">65%</div>
-</div>
-                </div>
-
-                <div class="glass-panel project-card" onclick="checkAccess('details-projet.html')">
-                    <img src="https://images.unsplash.com/photo-1626778166402-48e70330587b?auto=format&fit=crop&w=800&q=80" class="card-img" alt="VR">
-                    <div class="card-meta">
-                        <span class="timer-badge">◑ 45 jours restants</span>
-                        <span class="contributors-count">12 contributeurs</span>
-                    </div>
-                    <h3>Kribi Beach VR</h3>
-                    <div class="progress-container"><div class="progress-bar" data-width="30"></div></div>
-<div class="progress-label">
-  <div class="small" id="p1-label">450,000 FCFA collectés sur 1,500,000 FCFA</div>
-  <div style="font-weight:700;" id="p1-pct">30%</div>
-</div>
-                </div>
-
-                <div class="glass-panel project-card" onclick="checkAccess('details-projet.html')">
-                    <img src="https://images.unsplash.com/photo-1509391366360-2e959784a276?auto=format&fit=crop&w=800&q=80" class="card-img" alt="Solar">
-                    <div class="card-meta">
-                        <span class="timer-badge finished">◑ Terminé</span>
-                        <span class="contributors-count">89 contributeurs</span>
-                    </div>
-                    <h3>Solar Adamaoua</h3>
-                    <div class="progress-container"><div class="progress-bar" data-width="100"></div></div>
-<div class="progress-label">
-  <div class="small" id="p1-label">10,000,000 FCFA collectés sur 10,000,000 FCFA</div>
-  <div style="font-weight:700;" id="p1-pct">100%</div>
-</div>
-                </div>
-
-                <div class="glass-panel project-card" onclick="checkAccess('details-projet.html')">
-                    <img src="https://images.unsplash.com/photo-1531482615713-2afd69097998?auto=format&fit=crop&w=800&q=80" class="card-img" alt="Education">
-                    <div class="card-meta">
-                        <span class="timer-badge">◑ 8 jours restants</span>
-                        <span class="contributors-count">56 contributeurs</span>
-                    </div>
-                    <h3>EdTech Douala</h3>
-                     <div class="progress-container"><div class="progress-bar" data-width="50"></div></div>
-<div class="progress-label">
-  <div class="small" id="p1-label">2,500,000 FCFA collectés sur 5,000,000 FCFA</div>
-  <div style="font-weight:700;" id="p1-pct">50%</div>
-</div>
-                </div>
-
-                <div id="extra-project" class="glass-panel project-card hidden" onclick="checkAccess('details-projet.html')">
-                    <img src="https://images.unsplash.com/photo-1589923188900-85dae523342b?auto=format&fit=crop&w=800&q=80" class="card-img" alt="Eco">
-                    <div class="card-meta">
-                        <span class="timer-badge">◑ 20 jours restants</span>
-                        <span class="contributors-count">7 contributeurs</span>
-                    </div>
-                    <h3>Eco-Packaging Yaoundé</h3>
-                    <div class="progress-container"><div class="progress-bar" data-width="15"></div></div>
-<div class="progress-label">
-  <div class="small" id="p1-label">150,000 FCFA collectés sur 1,000,000 FCFA</div>
-  <div style="font-weight:700;" id="p1-pct">15%</div>
-</div>
-                </div>
-            </div>
-
-            <div class="text-center mt-20">
-                <button id="load-more" class="btn-main" style="background:transparent; border:1px solid var(--primary); color:var(--text);" onclick="showMoreProjects()">Voir plus de projets</button>
+            <div id="projects" class="projects-grid">
+                <!-- Les projets seront rendus dynamiquement par JS -->
             </div>
         </section>
     </main>
@@ -134,10 +60,10 @@
         <img src="logo.jpg" alt="Croud-Invest" style="width:44px;height:44px;border-radius:8px;object-fit:cover;">
         <div>
           <div style="font-weight:900;color:var(--primary);">CROUD-INVEST</div>
-          <div style="font-size:0.85rem;opacity:0.75;">Le futur de l'investissement participatif au Cameroun.</div>
+          <div style="font-size:0.85rem;opacity:0.75;" data-i18n="footer_desc">Le futur de l'investissement participatif au Cameroun.</div>
         </div>
       </div>
-      <p style="font-size:0.85rem; opacity:0.7; margin-top:12px;">Sécurisé, transparent et local-first.</p>
+      <p style="font-size:0.85rem; opacity:0.7; margin-top:12px;" data-i18n="footer_tagline">Sécurisé, transparent et local-first.</p>
 
       <div class="social-links" style="margin-top:12px;">
         <a href="https://t.me/tonchannel" aria-label="Telegram" target="_blank" class="social-icon">
@@ -163,61 +89,138 @@
     </div>
 
     <div class="footer-col">
-      <h4>Accès Rapides</h4>
+      <h4 data-i18n="quick_links">Accès Rapides</h4>
       <ul>
-        <li><a href="index.html">Accueil</a></li>
-        <li><a href="javascript:void(0)" onclick="requireAuth('investor.html')">Investir</a>        
-        <li><a href="javascript:void(0)" onclick="requireAuth('submission.html')">Lancer un projet</a></li>
-        <li><a href="javascript:void(0)" onclick="requireAuth('projects-success.html')">Projets réussis</a></li>
+        <li><a href="index.html" data-i18n="home">Accueil</a></li>
+        <li><a href="investor.html" data-i18n="invest">Investir</a></li>        
+        <li><a href="submission.html" data-i18n="launch_project">Lancer un projet</a></li>
+        <li><a href="projects-sucess.html" data-i18n="successful_projects">Projets réussis</a></li>
       </ul>
     </div>
 
     <div class="footer-col">
-      <h4>Bon à savoir</h4>
+      <h4 data-i18n="good_to_know">Bon à savoir</h4>
       <ul>
-        <li><a href="how-it-works.html">Comment ça marche ?</a></li>
-        <li><a href="terms.html">Conditions d'utilisation</a></li>
-        <li><a href="privacy.html">Politique de confidentialité</a></li>
-        <li><a href="faq.html">F.A.Q</a></li>
+        <li><a href="how-it-works.html" data-i18n="how_it_works">Comment ça marche ?</a></li>
+        <li><a href="terms.html" data-i18n="terms">Conditions d'utilisation</a></li>
+        <li><a href="privacy.html" data-i18n="privacy">Politique de confidentialité</a></li>
+        <li><a href="faq.html" data-i18n="faq">F.A.Q</a></li>
       </ul>
     </div>
 
     <div class="footer-col">
-      <h4>Nos services</h4>
+      <h4 data-i18n="our_services">Nos services</h4>
       <ul>
-        <li><a href="services.html#company">Notre entreprise</a></li>
-        <li><a href="services.html#bot">Bot Development</a></li>
-        <li><a href="services.html#market">Online Market</a></li>
-        <li><a href="services.html#cv">CV Host</a></li>
-        <li><a href="services.html#flyers">Flyers Supply</a></li>
-        <li><a href="services.html#followup">Project Follow-up</a></li>
+        <li><a href="services.html#company" data-i18n="company">Notre entreprise</a></li>
+        <li><a href="services.html#bot" data-i18n="bot">Bot Development</a></li>
+        <li><a href="services.html#market" data-i18n="market">Online Market</a></li>
+        <li><a href="services.html#cv" data-i18n="cv">CV Host</a></li>
+        <li><a href="services.html#flyers" data-i18n="flyers">Flyers Supply</a></li>
+        <li><a href="services.html#followup" data-i18n="followup">Project Follow-up</a></li>
       </ul>
 
       <div style="margin-top:12px;">
-        <div style="font-size:0.72rem; opacity:0.8; margin-bottom:8px;">PAIEMENTS ACCEPTÉS</div>
+        <div style="font-size:0.72rem; opacity:0.8; margin-bottom:8px;" data-i18n="accepted_payments">PAIEMENTS ACCEPTÉS</div>
         <div style="display:flex; gap:10px; align-items:center; flex-wrap:wrap;">
           <!-- Paiements : on utilise data-sources pour tenter plusieurs URLs -->
 <img data-sources='["https://upload.wikimedia.org/wikipedia/commons/5/5e/Visa_Inc._logo.svg","https://via.placeholder.com/90x28?text=Visa"]' class="pay-logo" alt="Visa">
 <img data-sources='["https://upload.wikimedia.org/wikipedia/commons/2/2a/Mastercard-logo.svg","https://via.placeholder.com/90x28?text=Mastercard"]' class="pay-logo" alt="Mastercard">
 <img data-sources='["https://cryptologos.cc/logos/binance-coin-bnb-logo.svg","https://via.placeholder.com/90x28?text=Binance"]' class="pay-logo" alt="Binance Pay">
-<img data-sources='["https://upload.wikimedia.org/wikipedia/commons/f/fb/Orange_Money_logo.svg","https://via.placeholder.com/90x28?text=Orange+Money"]' class="pay-logo" alt="Orange Money">
-<img data-sources='["https://upload.wikimedia.org/wikipedia/commons/8/8e/MTN_Logo.svg","https://via.placeholder.com/90x28?text=MTN"]' class="pay-logo" alt="MTN MoMo">        </div>
-      </div>
+<!-- Orange Money -->
+<img
+  src="https://cdn.simpleicons.org/orange/FF7900"
+  class="pay-logo"
+  alt="Orange Money"
+>
+<svg class="pay-logo" viewBox="0 0 120 40" xmlns="http://www.w3.org/2000/svg" aria-label="MTN MoMo">
+  <rect width="120" height="40" rx="6" fill="#FFCB05"/>
+  <text x="60" y="26" text-anchor="middle" font-size="18" fill="#000" font-family="Arial Black, Arial, sans-serif" font-weight="900">
+    MTN
+  </text>
+</svg>
+        </div>
     </div>
   </div>
 
   <div class="footer-bottom">&copy; 2025 Croud Funding. Tous droits réservés.</div>
 </footer>
     <div id="cookie-banner" class="cookie-banner hidden">
-        <p style="font-size:0.9rem;">Nous utilisons des cookies pour optimiser votre expérience d'investissement.</p>
+        <p style="font-size:0.9rem;" data-i18n="cookie_text">Nous utilisons des cookies pour optimiser votre expérience d'investissement.</p>
         <div style="display:flex; gap:10px;">
-            <button class="btn-main" style="padding:8px 15px;" onclick="closeCookies()">Accepter</button>
-            <button class="glass-panel" style="padding:8px 15px; border-radius:12px;" onclick="closeCookies()">Refuser</button>
+            <button class="btn-main" style="padding:8px 15px;" onclick="closeCookies()" data-i18n="accept">Accepter</button>
+            <button class="glass-panel" style="padding:8px 15px; border-radius:12px;" onclick="closeCookies()" data-i18n="decline">Refuser</button>
         </div>
     </div>
 
     <script src="main.js"></script>
     <script>
+        window.texts = {
+            fr: {
+                hero_title: 'Investissez dans le Cameroun de Demain',
+                hero_subtitle: 'Plateforme de crowdfunding participatif nouvelle génération.',
+                cta_project: 'Lancer un Projet',
+                cta_discover: 'Découvrir',
+                popular_projects: 'Projets à la Une',
+                auth_button: '🔐 Se connecter / S’inscrire',
+                footer_desc: 'Le futur de l\'investissement participatif au Cameroun.',
+                footer_tagline: 'Sécurisé, transparent et local-first.',
+                quick_links: 'Accès Rapides',
+                home: 'Accueil',
+                invest: 'Investir',
+                launch_project: 'Lancer un projet',
+                successful_projects: 'Projets réussis',
+                good_to_know: 'Bon à savoir',
+                how_it_works: 'Comment ça marche ?',
+                terms: 'Conditions d’utilisation',
+                privacy: 'Politique de confidentialité',
+                faq: 'F.A.Q',
+                our_services: 'Nos services',
+                company: 'Notre entreprise',
+                bot: 'Développement de Bots',
+                market: 'Marché en ligne',
+                cv: 'Hébergement de CV',
+                flyers: 'Fourniture de Flyers',
+                followup: 'Suivi de Projets',
+                accepted_payments: 'PAIEMENTS ACCEPTÉS',
+                copyright: '&copy; 2026 Croud Funding. Tous droits réservés.',  // Mise à jour en 2026
+                cookie_text: 'Nous utilisons des cookies pour optimiser votre expérience d\'investissement.',
+                accept: 'Accepter',
+                decline: 'Refuser'
+            },
+            en: {
+                hero_title: 'Invest in Tomorrow\'s Cameroon',
+                hero_subtitle: 'New generation participatory crowdfunding platform.',
+                cta_project: 'Launch a Project',
+                cta_discover: 'Discover',
+                popular_projects: 'Featured Projects',
+                auth_button: '🔐 Log in / Sign up',
+                footer_desc: 'The future of participatory investment in Cameroon.',
+                footer_tagline: 'Secure, transparent and local-first.',
+                quick_links: 'Quick Access',
+                home: 'Home',
+                invest: 'Invest',
+                launch_project: 'Launch a project',
+                successful_projects: 'Successful projects',
+                good_to_know: 'Good to know',
+                how_it_works: 'How it works?',
+                terms: 'Terms of use',
+                privacy: 'Privacy policy',
+                faq: 'FAQ',
+                our_services: 'Our services',
+                company: 'Our company',
+                bot: 'Bot Development',
+                market: 'Online Market',
+                cv: 'CV Host',
+                flyers: 'Flyers Supply',
+                followup: 'Project Follow-up',
+                accepted_payments: 'ACCEPTED PAYMENTS',
+                copyright: '&copy; 2026 Croud Funding. All rights reserved.',  // Mise à jour en 2026
+                cookie_text: 'We use cookies to optimize your investment experience.',
+                accept: 'Accept',
+                decline: 'Decline'
+            }
+        };
+
         function showMoreProjects() {
             document.getElementById('extra-project').classList.remove('hidden');
             document.getElementById('load-more').style.display = 'none';
@@ -229,6 +232,10 @@
             const session = localStorage.getItem('userSession');
             if(!session) { window.location.href = 'auth.html'; }
             else { window.location.href = url; }
+        }
+        
+        function goToAuth() {
+            location.href = 'auth.html';
         }
         
 (function(){
@@ -245,7 +252,7 @@
         const initials = (img.alt || 'LOGO').split(' ').map(w=>w[0]).slice(0,3).join('').toUpperCase();
         const bg = '#eee';
         const fg = '#222';
-        const svg = `<svg xmlns='http://www.w3.org/2000/svg' width='120' height='36'><rect width='100%' height='100%' fill='${bg}' rx='6'/><text x='50%' y='50%' dominant-baseline='middle' text-anchor='middle' font-family='Arial,Helvetica,sans-serif' font-weight='700' font-size='14' fill='${fg}'>${initials}</text></svg>`;
+        const svg = `<svg xmlns='http://www.w3.org/2000/svg' width='120' height='36'><rect width='100%' height='100%' fill='\( {bg}' rx='6'/><text x='50%' y='50%' dominant-baseline='middle' text-anchor='middle' font-family='Arial,Helvetica,sans-serif' font-weight='700' font-size='14' fill=' \){fg}'>${initials}</text></svg>`;
         img.src = 'data:image/svg+xml;utf8,' + encodeURIComponent(svg);
         img.removeEventListener('error', tryNext);
         return;

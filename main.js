@@ -32,7 +32,7 @@ const projects = [
     raised: 812500,
     goal: 1250000,
     contributors: 24,
-    createdAt: '2025-01-05'
+    createdAt: '2026-01-05'
   },
 
   {
@@ -58,7 +58,107 @@ const projects = [
     raised: 420000,
     goal: 900000,
     contributors: 12,
-    createdAt: '2025-01-12'
+    createdAt: '2026-01-12'
+  },
+
+  {
+    id: 'p3',
+    title: { fr: 'Kribi Beach VR', en: 'Kribi Beach VR' },
+    desc: {
+      fr: 'Expérience de réalité virtuelle pour la plage de Kribi.',
+      en: 'Virtual reality experience for Kribi beach.'
+    },
+    longDesc: `<p>Projet pour promouvoir le tourisme via la VR.</p>`,
+    images: [
+      'https://images.unsplash.com/photo-1473186578172-c141e6798cf4?auto=format&fit=crop&w=800&q=80'
+    ],
+    video: null,
+    owner: {
+      name: 'Jean Dupont',
+      age: 32,
+      city: 'Kribi',
+      role: 'Développeur VR',
+      avatar: 'https://i.pravatar.cc/150?u=jean'
+    },
+    raised: 450000,
+    goal: 1500000,
+    contributors: 12,
+    createdAt: '2026-01-15'
+  },
+
+  {
+    id: 'p4',
+    title: { fr: 'Solar Adamaoua', en: 'Adamaoua Solar' },
+    desc: {
+      fr: 'Énergie solaire dans l’Adamaoua.',
+      en: 'Solar energy in Adamaoua.'
+    },
+    longDesc: `<p>Installation de panneaux solaires dans la région de l'Adamaoua.</p>`,
+    images: [
+      'https://images.unsplash.com/photo-1509391366360-2e959784a276?auto=format&fit=crop&w=800&q=80'
+    ],
+    video: null,
+    owner: {
+      name: 'Ahmed B.',
+      age: 40,
+      city: 'Ngaoundéré',
+      role: 'Ingénieur',
+      avatar: 'https://i.pravatar.cc/150?u=ahmed'
+    },
+    raised: 10000000,
+    goal: 10000000,
+    contributors: 89,
+    createdAt: '2025-11-01'  // Date ancienne pour que le projet soit terminé
+  },
+
+  {
+    id: 'p5',
+    title: { fr: 'EdTech Douala', en: 'EdTech Douala' },
+    desc: {
+      fr: 'Technologie éducative à Douala.',
+      en: 'Educational technology in Douala.'
+    },
+    longDesc: `<p>Plateforme d'apprentissage en ligne pour les étudiants.</p>`,
+    images: [
+      'https://images.unsplash.com/photo-1531482615713-2afd69097998?auto=format&fit=crop&w=800&q=80'
+    ],
+    video: null,
+    owner: {
+      name: 'Sophie M.',
+      age: 28,
+      city: 'Douala',
+      role: 'Éducatrice',
+      avatar: 'https://i.pravatar.cc/150?u=sophie'
+    },
+    raised: 2500000,
+    goal: 5000000,
+    contributors: 56,
+    createdAt: '2026-01-10'
+  },
+
+  {
+    id: 'p6',
+    title: { fr: 'Eco-Packaging Yaoundé', en: 'Eco-Packaging Yaounde' },
+    desc: {
+      fr: 'Emballages écologiques à Yaoundé.',
+      en: 'Eco-friendly packaging in Yaounde.'
+    },
+    longDesc: `<p>Production d'emballages durables et écologiques.</p>`,
+    images: [
+      'https://images.unsplash.com/photo-1589923188900-85dae523342b?auto=format&fit=crop&w=800&q=80'
+    ],
+    video: null,
+    owner: {
+      name: 'Paul T.',
+      age: 35,
+      city: 'Yaoundé',
+      role: 'Entrepreneur',
+      avatar: 'https://i.pravatar.cc/150?u=paul'
+    },
+    raised: 150000,
+    goal: 1000000,
+    contributors: 7,
+    createdAt: '2026-01-20'
   }
 ];
 
@@ -92,12 +192,16 @@ const translations = {
   fr: {
     investors: 'contributeurs',
     view_project: 'Voir le projet',
-    support: 'Soutenir'
+    support: 'Soutenir',
+    days_remaining: 'jours restants',
+    finished: 'Terminé'
   },
   en: {
     investors: 'contributors',
     view_project: 'View project',
-    support: 'Support'
+    support: 'Support',
+    days_remaining: 'days remaining',
+    finished: 'Finished'
   }
 };
 
@@ -128,6 +232,9 @@ function renderProjectPreviews() {
         ? p.images[0]
         : 'https://via.placeholder.com/600x400?text=Projet';
 
+    const timerText = days > 0 ? `${days} ${translations[currentLang].days_remaining}` : translations[currentLang].finished;
+    const timerClass = days > 0 ? '' : ' finished';
+
     const card = document.createElement('div');
     card.className = 'glass-panel project-card';
 
@@ -141,7 +248,7 @@ function renderProjectPreviews() {
       >
 
       <div class="meta">
-        <span>🕒 ${days} jours restants</span>
+        <span class="timer-badge${timerClass}">◑ ${timerText}</span>
         <span>${p.contributors} ${translations[currentLang].investors}</span>
       </div>
 
@@ -212,3 +319,111 @@ function quickSupport(id) {
    INIT
 ======================= */
 document.addEventListener('DOMContentLoaded', applyAllUpdates);
+
+(function(){
+  // pour chaque <img data-sources='[...]'>
+  document.querySelectorAll('img[data-sources]').forEach(img=>{
+    let sources;
+    try{ sources = JSON.parse(img.getAttribute('data-sources')); } catch(e){ sources = [img.getAttribute('src')||'']; }
+    let idx = 0;
+
+    // quand une source échoue => on essaie la suivante
+    img.addEventListener('error', function tryNext(){
+      if(idx >= sources.length) {
+        const initials = (img.alt || 'LOGO').split(' ').map(w=>w[0]).slice(0,3).join('').toUpperCase();
+        const bg = '#eee';
+        const fg = '#222';
+        const svg = `<svg xmlns='http://www.w3.org/2000/svg' width='120' height='36'><rect width='100%' height='100%' fill='\( {bg}' rx='6'/><text x='50%' y='50%' dominant-baseline='middle' text-anchor='middle' font-family='Arial,Helvetica,sans-serif' font-weight='700' font-size='14' fill=' \){fg}'>${initials}</text></svg>`;
+        img.src = 'data:image/svg+xml;utf8,' + encodeURIComponent(svg);
+        img.removeEventListener('error', tryNext);
+        return;
+      }
+      // set next source and increment idx
+      img.src = sources[idx++];
+    });
+
+    // start by trying first source
+    img.dispatchEvent(new Event('error'));
+  });
+})();
+// Gestion du Thème
+window.toggleTheme = () => {
+    currentTheme = (currentTheme === 'dark') ? 'light' : 'dark';
+    document.documentElement.setAttribute('data-theme', currentTheme);
+    localStorage.setItem('theme', currentTheme);
+};
+
+/* =======================
+   SYSTÈME DE LANGUE (FIXÉ)
+======================= */
+
+// 1. La fonction appelée par tes boutons HTML onclick="toggleLang()"
+window.toggleLang = () => {
+    // On bascule la langue
+    currentLang = (currentLang === 'fr') ? 'en' : 'fr';
+    
+    // On enregistre le choix
+    localStorage.setItem('lang', currentLang);
+    
+    // On applique les changements sur toute la page
+    applyLanguage(currentLang);
+    
+    // On rafraîchit les projets (si on est sur l'index)
+    if (typeof renderProjectPreviews === 'function') {
+        renderProjectPreviews();
+    }
+};
+
+// 2. Fonction qui applique la langue aux éléments textes
+function applyLanguage(lang) {
+    // Mise à jour de l'attribut global
+    document.documentElement.lang = lang;
+    
+    // Traduction des éléments avec data-i18n
+    document.querySelectorAll('[data-i18n]').forEach(el => {
+        const key = el.getAttribute('data-i18n');
+        
+        // On cherche dans le dictionnaire local de la page (window.texts)
+        // ou dans les traductions globales (translations)
+        const source = window.texts || translations;
+        
+        if (source[lang] && source[lang][key]) {
+            el.innerText = source[lang][key];
+        }
+    });
+
+    // Mise à jour visuelle du bouton
+    const langBtn = document.getElementById('lang-btn');
+    if (langBtn) langBtn.innerText = lang.toUpperCase();
+}
+
+/* =======================
+   INIT & IMAGES
+======================= */
+
+document.addEventListener('DOMContentLoaded', () => {
+    // On applique la langue stockée au démarrage
+    applyLanguage(currentLang);
+    // On lance les projets
+    applyAllUpdates();
+});
+
+// Ton script pour les images (ne pas toucher)
+(function(){
+  document.querySelectorAll('img[data-sources]').forEach(img=>{
+    let sources;
+    try{ sources = JSON.parse(img.getAttribute('data-sources')); } catch(e){ sources = [img.getAttribute('src')||'']; }
+    let idx = 0;
+    img.addEventListener('error', function tryNext(){
+      if(idx >= sources.length) {
+        const initials = (img.alt || 'LOGO').split(' ').map(w=>w[0]).slice(0,3).join('').toUpperCase();
+        const svg = `<svg xmlns='http://www.w3.org/2000/svg' width='120' height='36'><rect width='100%' height='100%' fill='#eee' rx='6'/><text x='50%' y='50%' dominant-baseline='middle' text-anchor='middle' font-family='Arial' font-weight='700' font-size='14' fill='#222'>${initials}</text></svg>`;
+        img.src = 'data:image/svg+xml;utf8,' + encodeURIComponent(svg);
+        img.removeEventListener('error', tryNext);
+        return;
+      }
+      img.src = sources[idx++];
+    });
+    img.dispatchEvent(new Event('error'));
+  });
+})();
