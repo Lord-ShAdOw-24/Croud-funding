@@ -17,16 +17,16 @@
         .glass-btn { padding:6px 12px; border-radius:12px; background:transparent; border:1px solid var(--glass-border); color:var(--text); cursor:pointer; }
         label { display:block; margin-top:10px; margin-bottom:6px; font-size:0.95rem; }
         input[type="text"], input[type="email"], input[type="tel"], input[type="password"], textarea { width:100%; padding:10px 12px; border-radius:10px; border:1px solid var(--glass-border); background:var(--input-bg); color:var(--text); }
-        /* ensure role buttons wrap nicely */
+
         .role-row { display:flex; gap:10px; flex-wrap:wrap; }
         .role-row .btn-main, .role-row .glass-panel { flex:1 1 120px; min-width:120px; }
-        /* admin form small tweaks */
+        
         .admin-panel { border:1px dashed var(--glass-border); padding:10px; border-radius:10px; margin-top:10px; background: rgba(255,255,255,0.02); }
         .link-back { display:inline-block; margin-top:8px; color:var(--primary); cursor:pointer; text-decoration:underline; font-size:0.9rem; }
         @media (max-width:520px){
             .role-row .btn-main, .role-row .glass-panel { min-width: 100%; flex-basis: 100%; }
         }
-    /* Admin notice (error / success) */
+   
 .admin-notice { display:none; padding:8px 10px; border-radius:8px; margin-top:8px; font-size:0.92rem; }
 .admin-notice.show { display:block; animation: admin-shake 0.6s; }
 .admin-notice.error { background: rgba(235,0,40,0.06); color:#ffb4b4; border:1px solid rgba(235,0,40,0.18); }
@@ -68,7 +68,6 @@
                     <button id="admin-show-btn" class="glass-panel" style="flex:1; font-size:0.85rem; padding:6px;" onclick="showAdminLogin()" data-i18n="btn_admin">Admin</button>
                 </div>
 
-                <!-- admin auth area (hidden until requested) -->
                 <div id="adminPanel" class="admin-panel hidden" aria-hidden="true">
                     <div id="adminNotice" class="admin-notice" aria-hidden="true"></div>
                   <div style="display:flex; justify-content:space-between; align-items:center;">
@@ -172,7 +171,7 @@ const translationsPage = {
     ph_confirm: "Confirmer le mot de passe",
     ph_name: "Prénom Nom",
     ph_whatsapp: "+2376XXXXXXXX",
-    /* admin specific */
+    
     admin_title: "Connexion Admin",
     admin_name_label: "Nom de l'admin",
     admin_key_label: "Clé d'accès",
@@ -199,7 +198,7 @@ const translationsPage = {
     ph_confirm: "Confirm password",
     ph_name: "First Last",
     ph_whatsapp: "+2376XXXXXXXX",
-    /* admin specific */
+    
     admin_title: "Admin Login",
     admin_name_label: "Admin name",
     admin_key_label: "Access key",
@@ -236,12 +235,11 @@ function toggleThemePage(){
   document.getElementById('page-theme-btn').innerText = current === 'dark' ? '◑' : '◐';
 }
 
-/* auth UI helpers */
 function switchTab(tab){
   document.querySelectorAll('.auth-tab').forEach(t => t.classList.remove('active'));
   const items = document.querySelectorAll('.auth-tab');
   items.forEach(it => { 
-    // match via data-i18n key values (works for both languages)
+    
     if(tab === 'login' && it.getAttribute('data-i18n') === 'tab_login') it.classList.add('active');
     if(tab === 'signup' && it.getAttribute('data-i18n') === 'tab_signup') it.classList.add('active');
   });
@@ -256,11 +254,11 @@ function toggleSignupRole(role){
   else document.getElementById('signupProject').classList.remove('hidden');
 }
 
-/* Admin panel controls */
+
 function showAdminLogin(){
   document.getElementById('adminPanel').classList.remove('hidden');
   document.getElementById('adminPanel').setAttribute('aria-hidden','false');
-  // hide role buttons to avoid confusion
+
   document.getElementById('roleRow').style.display = 'none';
 }
 function hideAdminLogin(){
@@ -270,7 +268,6 @@ function hideAdminLogin(){
 }
 function cancelAdmin(){ hideAdminLogin(); }
 
-/* admin login handler (test key = 'admin123') */
 function showAdminNotice(msg, type = 'error') {
   const el = document.getElementById('adminNotice');
   if(!el) { alert(msg); return; }
@@ -278,7 +275,6 @@ function showAdminNotice(msg, type = 'error') {
   el.innerText = msg;
   el.setAttribute('aria-hidden','false');
 
-  // retire l'indicateur automatiquement après un délai (plus court pour success)
   const timeout = (type === 'success') ? 900 : 3000;
   setTimeout(() => { el.className = 'admin-notice'; el.setAttribute('aria-hidden','true'); }, timeout);
 }
@@ -300,13 +296,12 @@ function handleAdminLogin(){
     }, 700);
   } else {
     showAdminNotice(translationsPage[pageLang].admin_invalid_key || (pageLang === 'fr' ? 'Clé d\'accès invalide.' : 'Invalid access key.'), 'error');
-    // petit focus sur le champ clé pour aider l'utilisateur
+
     const k = document.getElementById('admin-key');
     if(k){ k.focus(); k.select(); }
   }
 }
 
-/* verification flow (project) */
 function handleVerify(role){
   const name = document.getElementById('project-name')?.value?.trim();
   const email = document.getElementById('project-email')?.value?.trim();
@@ -324,7 +319,6 @@ function handleVerify(role){
   } else alert("Code incorrect");
 }
 
-/* create investor account & prefill login */
 function submitInvestorSignup(){
   const name = document.getElementById('inv-name').value.trim();
   const email = document.getElementById('inv-email').value.trim();
@@ -340,7 +334,6 @@ function submitInvestorSignup(){
   window.location.href = 'auth.html';
 }
 
-/* project signup completion */
 function handleSignup(role){
   if(role !== 'project'){ alert('Type non supporté'); return; }
   const pass = document.getElementById('project-signup-password').value || '';
@@ -362,7 +355,6 @@ function handleSignup(role){
   window.location.href = 'auth.html';
 }
 
-/* login handler (simulated) */
 function handleLogin(role){
   const emailEl = document.getElementById('login-email');
   const passEl = document.getElementById('login-pass');
@@ -373,7 +365,6 @@ function handleLogin(role){
   else window.location.href = 'investor.html';
 }
 
-/* page init: translations, theme, prefill */
 document.addEventListener('DOMContentLoaded', ()=>{
   const savedTheme = localStorage.getItem('theme');
   if(savedTheme) document.documentElement.setAttribute('data-theme', savedTheme);

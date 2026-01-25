@@ -1,6 +1,4 @@
-/* =======================
-   PROJECTS DATA
-======================= */
+
 const projects = [
   {
     id: 'p1',
@@ -162,15 +160,9 @@ const projects = [
   }
 ];
 
-/* =======================
-   GLOBALS
-======================= */
 let currentLang = localStorage.getItem('lang') || 'fr';
 let currentTheme = localStorage.getItem('theme') || 'dark';
 
-/* =======================
-   HELPERS
-======================= */
 function addDaysISO(base, days) {
   const d = new Date(base);
   d.setDate(d.getDate() + days);
@@ -185,9 +177,6 @@ function fmt(n) {
   return Number(n).toLocaleString('fr-FR');
 }
 
-/* =======================
-   TRANSLATIONS
-======================= */
 const translations = {
   fr: {
     investors: 'contributeurs',
@@ -205,72 +194,54 @@ const translations = {
   }
 };
 
-/* =======================
-   APPLY GLOBAL UI
-======================= */
 function applyAllUpdates() {
   document.documentElement.setAttribute('data-theme', currentTheme);
   renderProjectPreviews();
 }
 
-/* =======================
-   RENDER PROJECTS (FIXED)
-======================= */
+/* ---------- RENDER PROJECTS (corrected) ---------- */
 function renderProjectPreviews() {
-  const wrap = document.getElementById('projects');
+  // accepte plusieurs sélecteurs pour être compatible avec ton HTML
+  const wrap = document.querySelector('.projects-grid') || document.getElementById('projets') || document.getElementById('projects');
   if (!wrap) return;
 
   wrap.innerHTML = '';
 
   projects.forEach(p => {
-    const deadline = addDaysISO(p.createdAt, 45);
-    const days = daysBetweenISO(deadline);
-    const pct = Math.min(100, Math.round((p.raised / p.goal) * 100));
+    // safe deadline fallback (si tu n'as pas deadline, on calcule depuis createdAt)
+    const base = p.deadline || addDaysISO(p.createdAt || new Date().toISOString(), 30);
+    const days = (() => {
+      try { return daysBetweenISO(base); } catch(e){ return 0; }
+    })();
 
-    const imgSrc =
-      p.images && p.images.length
-        ? p.images[0]
-        : 'https://via.placeholder.com/600x400?text=Projet';
-
-    const timerText = days > 0 ? `${days} ${translations[currentLang].days_remaining}` : translations[currentLang].finished;
-    const timerClass = days > 0 ? '' : ' finished';
+    const pct = Math.min(100, Math.round((Number(p.raised || 0) / Number(p.goal || 1)) * 100));
+    const imgSrc = (Array.isArray(p.images) && p.images.length) ? (p.images[0] + '?auto=format&fit=crop&w=800&q=80') : 'https://via.placeholder.com/800x480?text=Projet';
 
     const card = document.createElement('div');
     card.className = 'glass-panel project-card';
 
     card.innerHTML = `
-      <img 
+      <img
         src="${imgSrc}"
         class="card-img"
+        alt="${(p.title && (p.title[currentLang] || p.title.fr || p.title.en)) || 'Projet'}"
         loading="lazy"
-        alt="${p.title[currentLang]}"
-        onerror="this.src='https://via.placeholder.com/600x400?text=Projet'"
+        onerror="this.onerror=null;this.src='https://via.placeholder.com/800x480?text=Projet';"
       >
-
-      <div class="meta">
-        <span class="timer-badge${timerClass}">◑ ${timerText}</span>
-        <span>${p.contributors} ${translations[currentLang].investors}</span>
+      <div class="card-meta" style="display:flex;justify-content:space-between;margin-top:8px;">
+        <span class="timer-badge">${days < 0 ? 'Terminé' : (days===0 ? 'Dernier jour' : days + ' jours restants')}</span>
+        <span class="contributors-count">${p.contributors || 0} ${translations[currentLang].investors || 'contributeurs'}</span>
       </div>
-
-      <h3>${p.title[currentLang]}</h3>
-      <p>${p.desc[currentLang]}</p>
-
-      <div class="progress-container">
-        <div class="progress-bar" style="width:${pct}%"></div>
+      <h3>${(p.title && (p.title[currentLang] || p.title.fr || p.title.en)) || ''}</h3>
+      <p style="opacity:0.8;">${(p.desc && (p.desc[currentLang] || p.desc.fr || p.desc.en)) || ''}</p>
+      <div class="progress-container"><div class="progress-bar" data-width="${pct}" style="width:${pct}%;"></div></div>
+      <div class="flex-between" style="font-size:0.85rem;margin-top:8px;">
+        <span>${fmt(p.raised || 0)} / ${fmt(p.goal || 0)} FCFA</span>
+        <b style="color:var(--primary);">${pct}%</b>
       </div>
-
-      <div class="progress-label">
-        <span>${fmt(p.raised)} FCFA / ${fmt(p.goal)} FCFA</span>
-        <strong>${pct}%</strong>
-      </div>
-
-      <div class="actions">
-        <button class="btn-main" onclick="viewProject('${p.id}')">
-          ${translations[currentLang].view_project}
-        </button>
-        <button class="glass-panel" onclick="quickSupport('${p.id}')">
-          ${translations[currentLang].support}
-        </button>
+      <div style="margin-top:10px; display:flex; gap:8px;">
+        <button class="btn-main" onclick="viewProject('${p.id}')">${translations[currentLang].view_project || 'Voir le projet'}</button>
+        <button class="glass-panel" onclick="quickSupport('${p.id}')">${translations[currentLang].support || 'Soutenir'}</button>
       </div>
     `;
 
@@ -278,9 +249,6 @@ function renderProjectPreviews() {
   });
 }
 
-/* =======================
-   NAV / AUTH FLOW
-======================= */
 function viewProject(id) {
   const session = localStorage.getItem('userSession');
   if (!session) {
@@ -301,9 +269,6 @@ function quickSupport(id) {
   location.href = `payment.html?project=${id}`;
 }
 
-/* =======================
-   PAGE PROTECTION
-======================= */
 (function protectPages() {
   const publicPages = ['index.html', 'auth.html'];
   const page = location.pathname.split('/').pop() || 'index.html';
@@ -315,19 +280,15 @@ function quickSupport(id) {
   }
 })();
 
-/* =======================
-   INIT
-======================= */
 document.addEventListener('DOMContentLoaded', applyAllUpdates);
 
 (function(){
-  // pour chaque <img data-sources='[...]'>
+
   document.querySelectorAll('img[data-sources]').forEach(img=>{
     let sources;
     try{ sources = JSON.parse(img.getAttribute('data-sources')); } catch(e){ sources = [img.getAttribute('src')||'']; }
     let idx = 0;
 
-    // quand une source échoue => on essaie la suivante
     img.addEventListener('error', function tryNext(){
       if(idx >= sources.length) {
         const initials = (img.alt || 'LOGO').split(' ').map(w=>w[0]).slice(0,3).join('').toUpperCase();
@@ -338,53 +299,39 @@ document.addEventListener('DOMContentLoaded', applyAllUpdates);
         img.removeEventListener('error', tryNext);
         return;
       }
-      // set next source and increment idx
       img.src = sources[idx++];
     });
-
-    // start by trying first source
     img.dispatchEvent(new Event('error'));
   });
 })();
-// Gestion du Thème
+
 window.toggleTheme = () => {
     currentTheme = (currentTheme === 'dark') ? 'light' : 'dark';
     document.documentElement.setAttribute('data-theme', currentTheme);
     localStorage.setItem('theme', currentTheme);
 };
 
-/* =======================
-   SYSTÈME DE LANGUE (FIXÉ)
-======================= */
 
-// 1. La fonction appelée par tes boutons HTML onclick="toggleLang()"
 window.toggleLang = () => {
-    // On bascule la langue
+
     currentLang = (currentLang === 'fr') ? 'en' : 'fr';
-    
-    // On enregistre le choix
+  
     localStorage.setItem('lang', currentLang);
     
-    // On applique les changements sur toute la page
     applyLanguage(currentLang);
     
-    // On rafraîchit les projets (si on est sur l'index)
     if (typeof renderProjectPreviews === 'function') {
         renderProjectPreviews();
     }
 };
 
-// 2. Fonction qui applique la langue aux éléments textes
 function applyLanguage(lang) {
-    // Mise à jour de l'attribut global
+ 
     document.documentElement.lang = lang;
     
-    // Traduction des éléments avec data-i18n
     document.querySelectorAll('[data-i18n]').forEach(el => {
         const key = el.getAttribute('data-i18n');
         
-        // On cherche dans le dictionnaire local de la page (window.texts)
-        // ou dans les traductions globales (translations)
         const source = window.texts || translations;
         
         if (source[lang] && source[lang][key]) {
@@ -392,23 +339,18 @@ function applyLanguage(lang) {
         }
     });
 
-    // Mise à jour visuelle du bouton
     const langBtn = document.getElementById('lang-btn');
     if (langBtn) langBtn.innerText = lang.toUpperCase();
 }
 
-/* =======================
-   INIT & IMAGES
-======================= */
 
 document.addEventListener('DOMContentLoaded', () => {
-    // On applique la langue stockée au démarrage
+
     applyLanguage(currentLang);
-    // On lance les projets
+
     applyAllUpdates();
 });
 
-// Ton script pour les images (ne pas toucher)
 (function(){
   document.querySelectorAll('img[data-sources]').forEach(img=>{
     let sources;
