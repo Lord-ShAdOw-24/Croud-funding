@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Investisseur | Croud-Invest</title>
+    <title data-i18n="investor_title">Investisseur | Crowd-Invest</title>
     <link rel="icon" type="image/png" href="favicon.png">
     <link rel="stylesheet" href="style.css">
 </head>
@@ -11,10 +11,10 @@
     <div class="liquid-bg"><div class="blob blob-2"></div></div>
 
     <header class="glass-header">
-    <div class="logo">ESPACE VIP</div>
+    <div class="logo" data-i18n="vip_space">ESPACE VIP</div>
     <div style="display:flex; align-items:center; gap:15px;">
         <span style="font-size:0.9rem;">
-            <span data-i18n="wallet">Solde</span>: <b style="color:var(--primary);">2.500.000 FCFA</b>
+            <span data-i18n="balance">Solde</span>: <b style="color:var(--primary);">2.500.000 FCFA</b>
         </span>
         <button onclick="toggleLang()" id="lang-btn" class="glass-panel" 
                 style="padding:5px 15px; border-radius:15px; cursor:pointer; background: transparent; color: var(--text); border: 1px solid var(--glass-border);">
@@ -29,35 +29,35 @@
 
 
     <main class="container">
-        <h2 style="margin-bottom:30px;">Opportunités Validées</h2>
+        <h2 style="margin-bottom:30px;" data-i18n="validated_opportunities">Opportunités Validées</h2>
         
         <div style="display:flex; flex-direction:column; gap:30px;">
             
             <div class="glass-panel" style="display:grid; grid-template-columns: 1fr 2fr; gap:20px; align-items:center;">
                 <img src="https://images.unsplash.com/photo-1586771107445-d3ca888129ff?auto=format&fit=crop&w=800&q=80" style="width:100%; height:200px; object-fit:cover; border-radius:15px;">
                 <div>
-                    <h3 style="font-size:1.5rem; margin-bottom:10px;">Agri-Tech Douala</h3>
-                    <p style="opacity:0.8; margin-bottom:15px;">Utilisation de drones pour cartographier les plantations de bananes et optimiser l'irrigation. ROI estimé : 15% sur 2 ans.</p>
+                    <h3 style="font-size:1.5rem; margin-bottom:10px;" data-i18n="project1_title">Agri-Tech Douala</h3>
+                    <p style="opacity:0.8; margin-bottom:15px;" data-i18n="project1_desc">Utilisation de drones pour cartographier les plantations de bananes et optimiser l'irrigation. ROI estimé : 15% sur 2 ans.</p>
                     <div class="progress-container"><div class="progress-bar" data-width="75"></div></div>
                     <div class="flex-between mb-20">
                         <span>750.000 / 1.000.000 FCFA</span>
                         <span style="color:var(--primary);">75% Financé</span>
                     </div>
-                    <a href="payment.html" class="btn-main">Contribuer maintenant</a>
+                    <a href="payment.html" class="btn-main" data-i18n="contribute_now">Contribuer maintenant</a>
                 </div>
             </div>
 
             <div class="glass-panel" style="display:grid; grid-template-columns: 1fr 2fr; gap:20px; align-items:center;">
                 <img src="https://images.unsplash.com/photo-1509391366360-2e959784a276?auto=format&fit=crop&w=800&q=80" style="width:100%; height:200px; object-fit:cover; border-radius:15px;">
                 <div>
-                    <h3 style="font-size:1.5rem; margin-bottom:10px;">Solar Adamaoua</h3>
-                    <p style="opacity:0.8; margin-bottom:15px;">Construction d'une mini-centrale pour alimenter 3 villages. Projet soutenu par la mairie locale.</p>
+                    <h3 style="font-size:1.5rem; margin-bottom:10px;" data-i18n="project2_title">Solar Adamaoua</h3>
+                    <p style="opacity:0.8; margin-bottom:15px;" data-i18n="project2_desc">Construction d'une mini-centrale pour alimenter 3 villages. Projet soutenu par la mairie locale.</p>
                     <div class="progress-container"><div class="progress-bar" data-width="90"></div></div>
                     <div class="flex-between mb-20">
                         <span>9M / 10M FCFA</span>
                         <span style="color:var(--accent);">90% Financé</span>
                     </div>
-                    <a href="payment.html" class="btn-main">Contribuer maintenant</a>
+                    <a href="payment.html" class="btn-main" data-i18n="contribute_now">Contribuer maintenant</a>
                 </div>
             </div>
 
@@ -67,13 +67,13 @@
   <div class="footer-grid">
     <div class="footer-col">
       <div style="display:flex;align-items:center;gap:12px;">
-        <img src="logo.jpg" alt="Croud-Invest" style="width:44px;height:44px;border-radius:8px;object-fit:cover;">
+        <img src="logo.jpg" alt="Crowd-Invest" style="width:44px;height:44px;border-radius:8px;object-fit:cover;">
         <div>
-          <div style="font-weight:900;color:var(--primary);">CROUD-INVEST</div>
-          <div style="font-size:0.85rem;opacity:0.75;">Le futur de l'investissement participatif au Cameroun.</div>
+          <div style="font-weight:900;color:var(--primary);">CROWD-INVEST</div>
+          <div style="font-size:0.85rem;opacity:0.75;" data-i18n="footer_desc">Le futur de l'investissement participatif au Cameroun.</div>
         </div>
       </div>
-      <p style="font-size:0.85rem; opacity:0.7; margin-top:12px;">Sécurisé, transparent et local-first.</p>
+      <p style="font-size:0.85rem; opacity:0.7; margin-top:12px;" data-i18n="footer_tagline">Sécurisé, transparent et local-first.</p>
 
       <div class="social-links" style="margin-top:12px;">
         <a href="https://t.me/tonchannel" aria-label="Telegram" target="_blank" class="social-icon">
@@ -99,38 +99,38 @@
     </div>
 
     <div class="footer-col">
-      <h4>Accès Rapides</h4>
+      <h4 data-i18n="quick_links">Accès Rapides</h4>
       <ul>
-        <li><a href="index.html">Accueil</a></li>
-        <li><a href="javascript:void(0)" onclick="requireAuth('investor.html')">Investir</a>        
-        <li><a href="javascript:void(0)" onclick="requireAuth('submission.html')">Lancer un projet</a></li>
-        <li><a href="javascript:void(0)" onclick="requireAuth('projects-success.html')">Projets réussis</a></li>
+        <li><a href="index.html" data-i18n="home">Accueil</a></li>
+        <li><a href="javascript:void(0)" onclick="requireAuth('investor.html')" data-i18n="invest">Investir</a>        
+        <li><a href="javascript:void(0)" onclick="requireAuth('submission.html')" data-i18n="launch_project">Lancer un projet</a></li>
+        <li><a href="javascript:void(0)" onclick="requireAuth('projects-success.html')" data-i18n="successful_projects">Projets réussis</a></li>
       </ul>
     </div>
 
     <div class="footer-col">
-      <h4>Bon à savoir</h4>
+      <h4 data-i18n="good_to_know">Bon à savoir</h4>
       <ul>
-        <li><a href="how-it-works.html">Comment ça marche ?</a></li>
-        <li><a href="terms.html">Conditions d'utilisation</a></li>
-        <li><a href="privacy.html">Politique de confidentialité</a></li>
-        <li><a href="faq.html">F.A.Q</a></li>
+        <li><a href="how-it-works.html" data-i18n="how_it_works">Comment ça marche ?</a></li>
+        <li><a href="terms.html" data-i18n="terms">Conditions d'utilisation</a></li>
+        <li><a href="privacy.html" data-i18n="privacy">Politique de confidentialité</a></li>
+        <li><a href="faq.html" data-i18n="faq">F.A.Q</a></li>
       </ul>
     </div>
 
     <div class="footer-col">
-      <h4>Nos services</h4>
+      <h4 data-i18n="our_services">Nos services</h4>
       <ul>
-        <li><a href="services.html#company">Notre entreprise</a></li>
-        <li><a href="services.html#bot">Bot Development</a></li>
-        <li><a href="services.html#market">Online Market</a></li>
-        <li><a href="services.html#cv">CV Host</a></li>
-        <li><a href="services.html#flyers">Flyers Supply</a></li>
-        <li><a href="services.html#followup">Project Follow-up</a></li>
+        <li><a href="services.html#company" data-i18n="company">Notre entreprise</a></li>
+        <li><a href="services.html#bot" data-i18n="bot">Bot Development</a></li>
+        <li><a href="services.html#market" data-i18n="market">Online Market</a></li>
+        <li><a href="services.html#cv" data-i18n="cv">CV Host</a></li>
+        <li><a href="services.html#flyers" data-i18n="flyers">Flyers Supply</a></li>
+        <li><a href="services.html#followup" data-i18n="followup">Project Follow-up</a></li>
       </ul>
 
       <div style="margin-top:12px;">
-        <div style="font-size:0.72rem; opacity:0.8; margin-bottom:8px;">PAIEMENTS ACCEPTÉS</div>
+        <div style="font-size:0.72rem; opacity:0.8; margin-bottom:8px;" data-i18n="accepted_payments">PAIEMENTS ACCEPTÉS</div>
         <div style="display:flex; gap:10px; align-items:center; flex-wrap:wrap;">
 <img data-sources='["https://upload.wikimedia.org/wikipedia/commons/5/5e/Visa_Inc._logo.svg","https://via.placeholder.com/90x28?text=Visa"]' class="pay-logo" alt="Visa">
 <img data-sources='["https://upload.wikimedia.org/wikipedia/commons/2/2a/Mastercard-logo.svg","https://via.placeholder.com/90x28?text=Mastercard"]' class="pay-logo" alt="Mastercard">
@@ -151,8 +151,76 @@
     </div>
   </div>
 
-  <div class="footer-bottom">&copy; 2025 Croud Funding. Tous droits réservés.</div>
+  <div class="footer-bottom" >&copy; 2026 Crowd Funding. Tous droits réservés.</div>
 </footer>
     <script src="main.js"></script>
+<script>
+  window.texts = {
+    fr: {
+      investor_title: 'Investisseur | Crowd-Invest',
+      vip_space: 'ESPACE VIP',
+      balance: 'Solde',
+      validated_opportunities: 'Opportunités Validées',
+      project1_title: 'Agri-Tech Douala',
+      project1_desc: 'Utilisation de drones pour cartographier les plantations de bananes et optimiser l\'irrigation. ROI estimé : 15% sur 2 ans.',
+      contribute_now: 'Contribuer maintenant',
+      project2_title: 'Solar Adamaoua',
+      project2_desc: 'Construction d\'une mini-centrale pour alimenter 3 villages. Projet soutenu par la mairie locale.',
+      footer_desc: 'Le futur de l\'investissement participatif au Cameroun.',
+      footer_tagline: 'Sécurisé, transparent et local-first.',
+      quick_links: 'Accès Rapides',
+      home: 'Accueil',
+      invest: 'Investir',
+      launch_project: 'Lancer un projet',
+      successful_projects: 'Projets réussis',
+      good_to_know: 'Bon à savoir',
+      how_it_works: 'Comment ça marche ?',
+      terms: 'Conditions d’utilisation',
+      privacy: 'Politique de confidentialité',
+      faq: 'F.A.Q',
+      our_services: 'Nos services',
+      company: 'Notre entreprise',
+      bot: 'Bot Development',
+      market: 'Online Market',
+      cv: 'CV Host',
+      flyers: 'Flyers Supply',
+      followup: 'Project Follow-up',
+      accepted_payments: 'PAIEMENTS ACCEPTÉS',
+      copyright: '&copy; 2026 Croud Funding. Tous droits réservés.'
+    },
+    en: {
+      investor_title: 'Investor | Crowd-Invest',
+      vip_space: 'VIP SPACE',
+      balance: 'Balance',
+      validated_opportunities: 'Validated Opportunities',
+      project1_title: 'Agri-Tech Douala',
+      project1_desc: 'Use of drones to map banana plantations and optimize irrigation. Estimated ROI: 15% over 2 years.',
+      contribute_now: 'Contribute now',
+      project2_title: 'Solar Adamaoua',
+      project2_desc: 'Construction of a mini-power plant to supply 3 villages. Project supported by the local town hall.',
+      footer_desc: 'The future of participatory investment in Cameroon.',
+      footer_tagline: 'Secure, transparent and local-first.',
+      quick_links: 'Quick Access',
+      home: 'Home',
+      invest: 'Invest',
+      launch_project: 'Launch a project',
+      successful_projects: 'Successful projects',
+      good_to_know: 'Good to know',
+      how_it_works: 'How it works?',
+      terms: 'Terms of use',
+      privacy: 'Privacy policy',
+      faq: 'FAQ',
+      our_services: 'Our services',
+      company: 'Our company',
+      bot: 'Bot Development',
+      market: 'Online Market',
+      cv: 'CV Host',
+      flyers: 'Flyers Supply',
+      followup: 'Project Follow-up',
+      accepted_payments: 'ACCEPTED PAYMENTS',
+      copyright: '&copy; 2026 Croud Funding. All rights reserved.'
+    }
+  };
+</script>
 </body>
 </html>
