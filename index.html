@@ -21,8 +21,7 @@
 <meta name="twitter:image" content="https://crowd-funding-flax-theta.vercel.app/favicon.png">
     <link rel="icon" type="image/png" href="favicon.png">
     <link rel="stylesheet" href="style.css">
-    <script src="https://unpkg.com/lucide@latest"></script>
-  
+    
   <style>
       .footer-brand-pill {
         display:flex;
@@ -83,7 +82,7 @@
 </div>
         <div class="header-actions">
     <button id="lang-btn" onclick="toggleLang()" class="glass-btn">FR</button>
-    <button onclick="toggleTheme()" class="glass-btn">◑</button>
+    <button onclick="toggleTheme()" class="glass-btn"><i data-lucide="sun-moon"></i></button>
 </div>
     </header>
 
@@ -96,7 +95,7 @@
                 <a href="#projets" class="glass-panel" style="text-decoration: none; color: var(--text); padding: 12px 30px; border-radius: 14px;" data-i18n="cta_discover">Découvrir</a>
             </div>
             <div style="margin-top:18px; text-align:center;">
-  <button class="glass-btn" onclick="goToAuth()" style="padding:10px 18px;" data-i18n="auth_button">🔐 Log in / Sign up</button>
+  <button class="glass-btn" onclick="goToAuth()" style="padding:10px 18px;" data-i18n="auth_button"><i data-lucide="user"></i> Log in / Sign up</button>
 </div>
         </section>
 
@@ -326,8 +325,11 @@
   });
 })();
 
-        Lucide.createIcons();
-
+        
     </script>
+    <script src="https://unpkg.com/lucide@latest"></script>
+  <script>
+    lucide.createIcons();
+  </script>
 </body>
 </html>
